@@ -14,36 +14,31 @@
 
 ## 快速开始
 
-需要 glibc 2.34 或更高版本，以及支持 CUDA 和 NVML 的 NVIDIA Linux 驱动。[验证并解压发行包](./SECURITY.md)，然后进入解压后的 `CistMiner-1.0.0` 目录。
-
-**1. 配置矿机**
+需要 glibc 2.34 或更高版本，以及支持 CUDA 和 NVML 的 NVIDIA Linux 驱动。请按照[安装与验证指南](./SECURITY.md)从 GitHub 下载并检查 `install.sh`。
 
 ```bash
-./CistMiner
+bash install.sh
+Cist
 ```
 
-选择矿池和显卡（`0`、`0,2`、`0-2` 或 `all`）。如果矿池使用钱包地址登录，请输入以 `prl1…` 开头的公开收款地址。切勿输入助记词或私钥。
+默认安装路径为 `~/.local/bin/Cist`。在任意目录输入 `Cist` 即可打开终端面板，查看运行状态、设置、显卡和日志。打开面板不会自动开始挖矿。
 
-按 **s** 保存到 `miner.toml` 并退出，按 **q** 放弃修改。随时运行 `./CistMiner -setup` 即可重新设置。设置界面不会启动挖矿。
+1. 运行 `Cist setup`，选择矿池和显卡（`0`、`0,2`、`0-2` 或 `all`）。如果矿池使用钱包地址登录，请输入以 `prl1…` 开头的公开收款地址。切勿输入助记词或私钥。
+2. 按 **s** 保存并退出，按 **q** 取消修改。随时运行 `Cist setup`、`Cist -setup` 或 `Cist --setup` 即可重新设置。
+3. 运行 `Cist mine` 开始挖矿。看到 `first share accepted` 即表示矿池已接受首份有效提交。按 **Ctrl+C** 可停止挖矿。
 
-**2. 使用已保存的配置开始挖矿**
+## 查看状态和日志
 
-```bash
-./CistMiner mine
-```
+在另一个终端中运行以下命令即可查看本地记录，无需 HTTP 服务器。
 
-看到 `first share accepted` 即表示矿池已接受首份有效提交。按 **Ctrl+C** 可停止挖矿。
-
-## 常用选项
-
-| 选项 | 用途 |
+| 命令 | 显示内容 |
 | --- | --- |
-| `-p kryptex-hk -p kryptex-sg` | 设置使用 TLS 连接的主矿池和备用矿池。运行 `./CistMiner pools` 查看列表。 |
-| `-w YOUR_PRL_ADDRESS` | 为使用钱包地址登录的矿池指定公开的 Pearl 收款地址。 |
-| `--worker rig01` | 设置矿池显示的矿机名称。 |
-| `-d 0,2` | 使用 GPU 0 和 2。指定 `all` 可使用所有受支持的显卡。 |
-| `-c miner.toml` | 加载个人配置文件，请勿公开此文件。 |
-| `--api-port 4068` | 启用[本地监控面板](http://127.0.0.1:4068/)，本机所有用户均可查看。 |
+| `Cist status` | 每张显卡的算力、功耗、温度和份额统计 |
+| `Cist log` | 最近的挖矿记录 |
+| `Cist log -n 50` | 最后 50 行 |
+| `Cist log -f` | 实时显示新增日志 |
+
+**配置文件** · 安装后，在任意目录运行都会使用 `~/.config/cistminer/miner.toml`。状态和日志保存在 `~/.local/state/cistminer/`。手动解压后，运行 `./CistMiner` 可打开设置向导，运行 `./CistMiner mine` 则使用当前目录中的 `miner.toml` 开始挖矿。
 
 [矿池登录与故障切换](./EXAMPLES.md#pools) · [配置示例](./miner.example.toml) · [监控与故障排查](./EXAMPLES.md#troubleshooting) · [命令行参考](./EXAMPLES.md#options)
 

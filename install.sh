@@ -10,16 +10,21 @@ REPO="Kokf/CistMiner"
 PINNED_PUBLISHER_SPKI_SHA256="d768ed65ad3303f7e96233cabe150a4ee744286be8e89584dd247a6a699af952"
 DEST=""
 LOCAL_DIR=""
+CIST_LINK=""
 
 usage() {
   cat <<EOF
 CistMiner v${VERSION} Verified Installer (Linux x86-64 · NVIDIA RTX 50 Series SM 12.0)
 
 Usage:
-  ./install.sh [--dir <install_path>] [--version <version>] [--local-dir <release_dir>]
+  bash install.sh [--dir <install_path>] [--version <version>] [--local-dir <release_dir>]
+
+Default installation
+  ~/.local/share/cistminer/v<version> with the Cist command in ~/.local/bin
+  No changes to shell profiles. Installation never starts mining.
 
 Options:
-  -d, --dir <PATH>        Installation directory (default: ./CistMiner-<version>)
+  -d, --dir <PATH>        Portable installation using ./CistMiner only (no Cist link)
   -v, --version <VER>     Release version to install (default: ${VERSION}; env: CISTMINER_VERSION)
   -l, --local-dir <DIR>   Install offline from a local directory containing the archive,
                           SHA256SUMS, SHA256SUMS.sig, and publisher.pem
@@ -88,8 +93,35 @@ fi
 ARCHIVE="CistMiner-${VERSION}-linux-x86_64.tar.gz"
 EXPECTED_TOP="CistMiner-${VERSION}"
 if [[ -z "$DEST" ]]; then
-  DEST="./CistMiner-${VERSION}"
+  if [[ "${HOME:-}" != /* ]]; then
+    echo 'Set HOME to an absolute path or use --dir for a portable installation.' >&2
+    exit 1
+  fi
+  DEST="${HOME%/}/.local/share/cistminer/v${VERSION}"
+  CIST_LINK="${HOME%/}/.local/bin/Cist"
 fi
+
+command_conflict() {
+  echo 'The name Cist is already in use. No existing command or link has been replaced.' >&2
+  echo 'Check type -a Cist and ~/.local/bin/Cist, or use --dir for a portable installation.' >&2
+  exit 1
+}
+
+# Only an existing, working link to this exact version is an idempotent install.
+# Bash cannot see aliases or non-exported functions in the parent shell.
+check_cist_command() {
+  local match
+  if alias Cist &>/dev/null || declare -F Cist &>/dev/null; then
+    command_conflict
+  fi
+  if [[ -L "$CIST_LINK" || -e "$CIST_LINK" ]]; then
+    [[ -L "$CIST_LINK" && -x "$CIST_LINK" && "$(readlink -- "$CIST_LINK")" == "$DEST_ABS/CistMiner" ]] ||
+      command_conflict
+  fi
+  while IFS= read -r match; do
+    [[ "$match" == "$CIST_LINK" ]] || command_conflict
+  done < <(type -aP Cist 2>/dev/null || true)
+}
 
 # Platform & architecture check
 OS="$(uname -s)"
@@ -171,9 +203,12 @@ fi
 mkdir -p "$DEST_PARENT"
 ABS_PARENT="$(cd "$DEST_PARENT" && pwd -P)"
 DEST_ABS="${ABS_PARENT}/${DEST_NAME}"
-if [[ "$DEST_ABS" == "/" || "$DEST_ABS" == "$(pwd)" ]]; then
+if [[ "$DEST_ABS" == "/" || ( -z "$CIST_LINK" && "$DEST_ABS" == "$(pwd)" ) ]]; then
   echo "Error: Refusing to atomically replace '${DEST_ABS}'; choose a dedicated subdirectory." >&2
   exit 1
+fi
+if [[ -n "$CIST_LINK" ]]; then
+  check_cist_command
 fi
 
 WORK_DIR=""
@@ -329,6 +364,10 @@ PRESERVED_CONFIG=0
 # Serialize publication in this parent and never move aside an arbitrary existing tree.
 exec {lock_fd}<"$ABS_PARENT"
 flock -x "$lock_fd"
+if [[ -n "$CIST_LINK" ]]; then
+  check_cist_command
+  mkdir -p -- "${CIST_LINK%/*}"
+fi
 if [[ -L "$DEST_ABS" ]]; then echo "Refusing symlink destination." >&2; exit 1; fi
 if [[ -d "$DEST_ABS" && -n "$(ls -A -- "$DEST_ABS")" ]]; then
   if [[ -L "$DEST_ABS/miner.toml" ]]; then echo "Refusing symlinked miner.toml." >&2; exit 1; fi
@@ -351,6 +390,14 @@ else
   mv -T -- "$STAGE_DIR" "$DEST_ABS"
   STAGE_DIR=""
 fi
+if [[ -n "$CIST_LINK" ]]; then
+  if [[ -L "$CIST_LINK" ]]; then
+    check_cist_command
+  else
+    # Create atomically. Never follow a destination directory or replace a competing entry.
+    ln -sT -- "$DEST_ABS/CistMiner" "$CIST_LINK" || command_conflict
+  fi
+fi
 flock -u "$lock_fd"
 
 echo ""
@@ -363,11 +410,26 @@ if (( PRESERVED_CONFIG == 1 )); then
 fi
 echo ""
 
-printf 'Pearl (PRL) setup\n'
-printf '  cd -- %q\n' "$DEST_ABS"
-cat <<'EOF'
+if [[ -n "$CIST_LINK" ]]; then
+  printf 'Installed command: %q\n' "$CIST_LINK"
+  if [[ ":${PATH:-}:" != *":${CIST_LINK%/*}:"* ]]; then
+    echo 'To use Cist in this shell, run the following command.'
+    echo '  export PATH="$HOME/.local/bin:$PATH"'
+    echo 'Add that line to your shell profile to keep it for future sessions.'
+  fi
+  cat <<'EOF'
+
+Run Cist to open the Pearl (PRL) panel.
+Use Cist setup to edit ~/.config/cistminer/miner.toml.
+Start with Cist mine when ready. Check Cist status and Cist log for updates.
+EOF
+else
+  printf 'Pearl (PRL) setup\n'
+  printf '  cd -- %q\n' "$DEST_ABS"
+  cat <<'EOF'
   ./CistMiner -setup
 
 Save your settings, then run ./CistMiner mine when ready.
 Keep miner.toml private. See EXAMPLES.md for pool options.
 EOF
+fi

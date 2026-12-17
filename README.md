@@ -14,36 +14,31 @@
 
 ## Quick start
 
-Requires glibc 2.34+ and an NVIDIA Linux driver with CUDA and NVML. [Verify and extract the release](./SECURITY.md), then open the extracted `CistMiner-1.0.0` directory.
-
-**1. Set up your rig**
+Requires glibc 2.34+ and an NVIDIA Linux driver with CUDA and NVML. Get and review `install.sh` from GitHub using the [verified installation guide](./SECURITY.md).
 
 ```bash
-./CistMiner
+bash install.sh
+Cist
 ```
 
-Choose a pool and GPUs (`0`, `0,2`, `0-2` or `all`). For wallet pools, enter your public `prl1…` payout address. Never enter a seed phrase or private key.
+The installer creates `~/.local/bin/Cist` by default. Run `Cist` from any directory to open the terminal panel for status, settings, GPUs and logs. Opening the panel never starts mining.
 
-Press **s** to save `miner.toml` and exit, or **q** to discard changes. Run `./CistMiner -setup` to edit settings anytime. Setup never starts mining.
+1. Run `Cist setup` to choose a pool and GPUs (`0`, `0,2`, `0-2` or `all`). For wallet pools, enter your public `prl1…` address. Never enter a seed phrase or private key.
+2. Press **s** to save and exit or **q** to cancel. Reopen settings with `Cist setup`, `Cist -setup` or `Cist --setup`.
+3. Run `Cist mine` to start. Look for `first share accepted`. Press **Ctrl+C** to stop.
 
-**2. Start mining with your saved settings**
+## Monitor your rig
 
-```bash
-./CistMiner mine
-```
+Open a second terminal. These commands read local records and require no HTTP server.
 
-Look for `first share accepted`. Press **Ctrl+C** to stop.
-
-## Common options
-
-| Option | Purpose |
+| Command | Result |
 | --- | --- |
-| `-p kryptex-hk -p kryptex-sg` | Primary and backup pools over TLS. Run `./CistMiner pools` for the list. |
-| `-w YOUR_PRL_ADDRESS` | Public Pearl payout address for wallet pools. |
-| `--worker rig01` | Rig name shown on the pool. |
-| `-d 0,2` | Use GPUs 0 and 2. Use `all` for every supported GPU. |
-| `-c miner.toml` | Load a private configuration file. |
-| `--api-port 4068` | Enable the [local dashboard](http://127.0.0.1:4068/) for all users on this PC. |
+| `Cist status` | Speed, power, temperature and shares per GPU |
+| `Cist log` | Recent mining activity |
+| `Cist log -n 50` | Last 50 lines |
+| `Cist log -f` | Follow new entries |
+
+**Configuration** · The installed command uses `~/.config/cistminer/miner.toml` from any directory. Local status and logs live in `~/.local/state/cistminer/`. If you extract the archive manually, `./CistMiner` opens the setup wizard and `./CistMiner mine` uses `miner.toml` in the current directory.
 
 [Pool logins and failover](./EXAMPLES.md#pools) · [Configuration](./miner.example.toml) · [Monitoring and troubleshooting](./EXAMPLES.md#troubleshooting) · [CLI reference](./EXAMPLES.md#options)
 

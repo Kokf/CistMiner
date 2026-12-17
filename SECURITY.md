@@ -2,15 +2,46 @@
 
 ## Verified installer
 
-Save and review a trusted copy of [install.sh](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh). Run it in a fresh directory to download and verify the Linux package. The installer needs Bash, OpenSSL 3+, GNU tar, flock, sha256sum or shasum, and curl or wget for downloads.
+Save and review a trusted copy of [install.sh](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh). Run it as your regular Linux user. The installer needs Bash, OpenSSL 3+, GNU tar, GNU coreutils, flock and either curl or wget for downloads.
+
+```bash
+type -a Cist
+```
+
+On a first installation, a “not found” message means the name is available. If another command, alias or function already uses `Cist`, choose the portable installation below. The installer can only detect conflicts visible in its own shell.
 
 ```bash
 bash install.sh
-cd CistMiner-1.0.0
-./CistMiner --version
 ```
 
-Continue with the [quick start](./README.md#quick-start). Installation does not start mining.
+The installer verifies the Linux package, installs it under `~/.local/share/cistminer/v1.0.0` and creates `~/.local/bin/Cist` as an absolute symbolic link to the verified executable. Running the installer again verifies the same files and preserves your settings. It leaves existing commands and unrelated links intact. Installation never starts mining.
+
+If `~/.local/bin` is missing from your PATH, run the following command in your shell. Add the same line to your shell profile to keep it for future sessions.
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Check that `command -v Cist` points to `$HOME/.local/bin/Cist`. The installed command uses `~/.config/cistminer/miner.toml` from any directory.
+
+| Command | Purpose |
+| --- | --- |
+| `Cist` | Open the control panel. |
+| `Cist setup` | Choose GPUs and save your pool and payout settings. |
+| `Cist mine` | Start mining when ready. |
+| `Cist status` | Check mining status. |
+| `Cist log` | View the log. |
+
+## Portable installation
+
+Specify `--dir` for a standalone copy. This leaves the `Cist` command untouched. Run `./CistMiner` from the installation directory to use the local `miner.toml` in your current directory.
+
+```bash
+bash install.sh --dir ./CistMiner-1.0.0
+cd CistMiner-1.0.0
+./CistMiner --version
+./CistMiner -setup
+```
 
 ## Offline installation
 
@@ -21,7 +52,7 @@ Download all four files from the [v1.0.0 release](https://github.com/Kokf/CistMi
 - `SHA256SUMS.sig`
 - `publisher.pem`
 
-Run `bash install.sh --local-dir .` in that directory, or follow the manual verification steps below.
+Run `bash install.sh --local-dir .` in that directory to install `Cist` with the same checks. Add `--dir ./CistMiner-1.0.0` for a portable installation. Offline installation requires no download tools.
 
 The installer checks the publisher key, the Ed25519 signature on `SHA256SUMS`, the archive checksum and the executable version. Confirm the publisher’s SHA-256 fingerprint for the DER-encoded public key through an independently trusted channel.
 
@@ -47,7 +78,7 @@ Run the entire Bash block in a fresh directory containing the four downloaded fi
 )
 ```
 
-After successful verification, open `verified/CistMiner-1.0.0` and follow the [quick start](./README.md#quick-start).
+After successful verification, open `verified/CistMiner-1.0.0` and run `./CistMiner -setup`. Manual extraction uses the [portable installation](#portable-installation) layout.
 
 ## Reporting
 

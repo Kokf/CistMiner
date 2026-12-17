@@ -14,36 +14,31 @@
 
 ## 빠른 시작
 
-glibc 2.34 이상과 CUDA 및 NVML을 지원하는 NVIDIA Linux 드라이버가 필요합니다. [배포 파일을 검증하고 압축을 푼 뒤](./SECURITY.md) `CistMiner-1.0.0` 디렉터리에서 실행하세요.
-
-**1. 채굴 설정하기**
+glibc 2.34 이상과 CUDA 및 NVML을 지원하는 NVIDIA Linux 드라이버가 필요합니다. [검증된 설치 안내](./SECURITY.md)에 따라 GitHub에서 `install.sh`를 내려받고 내용을 확인하세요.
 
 ```bash
-./CistMiner
+bash install.sh
+Cist
 ```
 
-풀과 사용할 GPU를 선택하세요(`0`, `0,2`, `0-2` 또는 `all`). 지갑으로 지급받는 풀에는 `prl1…`로 시작하는 공개 수취 주소를 입력하세요. 시드 문구나 개인 키는 입력하지 마세요.
+기본 설치 경로는 `~/.local/bin/Cist`입니다. 어느 폴더에서든 `Cist`를 입력하면 터미널 패널에서 상태, 설정, GPU, 로그를 확인할 수 있습니다. 패널을 열어도 채굴은 시작되지 않습니다.
 
-**s**를 누르면 `miner.toml`에 저장하고 종료합니다. **q**로 변경을 취소할 수 있습니다. `./CistMiner -setup`으로 언제든 다시 설정하세요. 설정 화면에서는 채굴이 시작되지 않습니다.
+1. `Cist setup`에서 풀과 GPU를 선택하세요(`0`, `0,2`, `0-2` 또는 `all`). 지갑으로 지급받는 풀에는 `prl1…`로 시작하는 공개 수취 주소를 입력하세요. 시드 문구나 개인 키는 입력하지 마세요.
+2. **s**를 누르면 저장 후 종료하고 **q**를 누르면 변경을 취소합니다. `Cist setup`, `Cist -setup`, `Cist --setup`으로 언제든 다시 설정할 수 있습니다.
+3. `Cist mine`으로 채굴을 시작하세요. 풀이 첫 셰어를 승인하면 `first share accepted`가 표시됩니다. 종료하려면 **Ctrl+C**를 누르세요.
 
-**2. 저장한 설정으로 채굴 시작하기**
+## 채굴 상태와 로그
 
-```bash
-./CistMiner mine
-```
+별도 터미널에서 아래 명령을 실행하세요. 로컬 기록만 읽으므로 HTTP 서버가 필요 없습니다.
 
-풀이 첫 셰어를 승인하면 `first share accepted`가 표시됩니다. 종료하려면 **Ctrl+C**를 누르세요.
-
-## 자주 쓰는 옵션
-
-| 옵션 | 용도 |
+| 명령 | 표시 내용 |
 | --- | --- |
-| `-p kryptex-hk -p kryptex-sg` | 주 풀과 백업 풀을 순서대로 지정합니다. 두 풀 모두 TLS를 사용합니다. 전체 목록은 `./CistMiner pools`로 확인하세요. |
-| `-w YOUR_PRL_ADDRESS` | 지갑으로 지급받을 Pearl 공개 주소입니다. |
-| `--worker rig01` | 풀에 표시할 채굴기 이름입니다. |
-| `-d 0,2` | GPU 0과 2를 사용합니다. 지원 GPU를 모두 사용하려면 `all`을 지정하세요. |
-| `-c miner.toml` | 저장한 설정 파일을 불러옵니다. |
-| `--api-port 4068` | 같은 PC의 모든 사용자가 볼 수 있는 [로컬 대시보드](http://127.0.0.1:4068/)를 엽니다. |
+| `Cist status` | GPU별 속도, 전력, 온도, 셰어 |
+| `Cist log` | 최근 채굴 기록 |
+| `Cist log -n 50` | 마지막 50줄 |
+| `Cist log -f` | 새 로그 실시간 표시 |
+
+**설정 파일** · 설치 후에는 어디서 실행하든 `~/.config/cistminer/miner.toml`을 사용합니다. 상태와 로그는 `~/.local/state/cistminer/`에 저장됩니다. 직접 압축을 푼 경우 `./CistMiner`는 설정 마법사를 열고 `./CistMiner mine`은 현재 폴더의 `miner.toml`로 채굴합니다.
 
 [풀별 로그인과 백업 풀](./EXAMPLES.md#pools) · [설정 파일 예시](./miner.example.toml) · [모니터링과 문제 해결](./EXAMPLES.md#troubleshooting) · [명령행 옵션](./EXAMPLES.md#options)
 

@@ -1,17 +1,19 @@
 # CistMiner 1.0.0 · Pearl (PRL) only · Linux x86-64
-# Run ./CistMiner to set up or ./CistMiner -setup to edit settings.
-# The wizard saves miner.toml and exits without mining. Start with ./CistMiner mine.
-# For manual setup, save a private copy as miner.toml (chmod 600).
-# Check it with ./CistMiner check-config -c miner.toml before mining.
-# To send logins and check jobs without mining, run
-# ./CistMiner doctor -c miner.toml --check-login
+# Open the terminal panel with Cist. Use Cist setup to configure mining.
+# Press s to save ~/.config/cistminer/miner.toml or q to cancel. Start with Cist mine.
+# Monitor in another terminal with Cist status or Cist log -f.
+# For a separate file in the current directory, save a copy as miner.toml.
+# chmod 600 miner.toml
+# Cist check-config -c miner.toml
+# Cist mine -c miner.toml
+# After manual extraction, ./CistMiner uses miner.toml in the current directory.
 
 # Replace the placeholder with a public PRL payout address.
 # Never enter a private key, recovery phrase or wallet password.
 wallet = "prl1replace_with_your_own_pearl_wallet_address_here"
 worker = "rig01"
 
-# Choose trusted pools with ./CistMiner pools. The first entry is primary.
+# Choose trusted pools with Cist pools. The first entry is primary.
 # For F2Pool alone, remove wallet, set pools = ["f2pool"] and add
 # your mining account (replace the placeholder before use).
 # f2pool_account = "YOUR_ACCOUNT"
