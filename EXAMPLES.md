@@ -1,6 +1,6 @@
 # Mining Pearl (PRL) with CistMiner
 
-[Download and verify](./SECURITY.md) · [Saved configuration](#configuration) · [Monitoring](#monitoring) · [Pools](#pools) · [Options](#options) · [Troubleshooting](#troubleshooting)
+[Download and verify](./SECURITY.md) · [Saved configuration](#configuration) · [Monitoring](#monitoring) · [HiveOS and Docker](#hiveos-and-docker) · [Pools](#pools) · [Options](#options) · [Troubleshooting](#troubleshooting)
 
 CistMiner supports **Pearl (PRL) only** and selects `pearlhash` automatically. Follow the [verified installation guide](./SECURITY.md) to get `install.sh` from GitHub.
 
@@ -39,6 +39,24 @@ Open a second terminal on the rig. These commands read local records from `~/.lo
 | `Cist log -f` | Follow new entries |
 
 For an optional browser dashboard, start mining with `Cist mine --api-port 4068` and open [127.0.0.1:4068](http://127.0.0.1:4068/). Any local user can view the read-only dashboard and `/stats`, `/health` and `/metrics` while enabled. For unattended rigs, review the paths and service account in the [systemd example](./examples/cistminer.service).
+
+## HiveOS and Docker
+
+**HiveOS** · Use the [verified installer](./SECURITY.md) from a shell on a rig with glibc 2.34+ and OpenSSL 3+. Run `Cist doctor` and check that your GPU appears as `SM 12.0 OK` before running `Cist setup`. This release provides a CLI only. It does not register a Flight Sheet.
+
+**Docker** · Install [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html) on the host. After installing `Cist` on the host, check GPU access offline with the following command.
+
+```bash
+docker run --rm --read-only --network none --gpus all \
+  --user "$(id -u):$(id -g)" \
+  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+  --mount "type=bind,src=$(readlink -f "$HOME/.local/bin/Cist"),dst=/usr/local/bin/Cist,readonly" \
+  ubuntu:22.04 /usr/local/bin/Cist doctor
+```
+
+For mining, allow pool connections, mount your private TOML file read-only and pass its container path to `Cist mine -c`. Mount a writable directory owned by the mining user with mode `0700`. Set `CIST_STATE_DIR` to its absolute path for mining, status and logs. The [systemd example](./examples/cistminer.service) uses `/var/lib/cistminer` for this purpose.
+
+We tested the CLI and configuration on HiveOS 0.6-230 and Docker 29.1.3 with Ubuntu 22.04 in VMs. We ran GPU self-tests on a separate Ubuntu host. If a user namespace maps driver ownership to `nobody`, GPU initialization can fail even when the panel opens. Check the driver installation with `Cist doctor`.
 
 ## Pools
 

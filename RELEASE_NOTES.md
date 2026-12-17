@@ -12,7 +12,7 @@
 
 Use `CistMiner-1.0.0-linux-x86_64.tar.gz`, `SHA256SUMS`, `SHA256SUMS.sig` and `publisher.pem` from the release assets. For manual extraction, `./CistMiner` opens setup and `./CistMiner mine` uses the current directory’s `miner.toml`. GitHub source archives contain documentation and setup files only.
 
-Requires glibc 2.34+ and an NVIDIA Linux driver with CUDA and NVML.
+Requires glibc 2.34+ and an NVIDIA Linux driver with CUDA and NVML. See [HiveOS and Docker](./EXAMPLES.md#hiveos-and-docker) for environment checks and tested configurations.
 
 [Verify and install](./SECURITY.md) · [Quick start](./README.md#quick-start) · [Pool examples](./EXAMPLES.md#pools) · [License](./EULA.md)
 

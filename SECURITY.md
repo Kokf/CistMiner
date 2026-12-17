@@ -2,7 +2,7 @@
 
 ## Verified installer
 
-Save and review a trusted copy of [install.sh](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh). Run it as your regular Linux user. The installer needs Bash, OpenSSL 3+, GNU tar, GNU coreutils, flock and either curl or wget for downloads.
+Save and review a trusted copy of [install.sh](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh). Run it as your regular Linux user. The installer needs Bash, OpenSSL 3+, GNU tar, gzip, GNU coreutils and flock. Downloads require curl or wget. Reinstalling into an existing directory also requires find and cmp.
 
 ```bash
 type -a Cist

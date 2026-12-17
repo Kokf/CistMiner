@@ -31,7 +31,8 @@ Options:
   -h, --help              Show this help message
 
 Verification requirements:
-  - Requires OpenSSL 3+ (openssl pkeyutl -rawin), sha256sum (or shasum), tar, and flock (util-linux).
+  - Requires OpenSSL 3+, sha256sum (or shasum), GNU tar, gzip, coreutils and flock.
+  - Reinstalling into an existing directory also requires find and cmp.
   - Online installs require curl or wget (anonymous public HTTPS; no GitHub login).
   - Pinned publisher.pem SPKI SHA-256:
       ${PINNED_PUBLISHER_SPKI_SHA256}
@@ -136,12 +137,12 @@ if ! command -v flock >/dev/null 2>&1; then
   echo "Error: flock (util-linux) is required to protect installation." >&2
   exit 1
 fi
-if ! command -v openssl >/dev/null 2>&1 || ! openssl version | grep -Eq '^OpenSSL ([3-9]|[1-9][0-9]+)\.'; then
+if ! ssl_version="$(openssl version 2>/dev/null)" || [[ ! $ssl_version =~ ^OpenSSL\ ([3-9]|[1-9][0-9]+)\. ]]; then
   echo "Error: openssl (OpenSSL 3+) is required for mandatory Ed25519 signature verification." >&2
   exit 1
 fi
-if ! command -v tar >/dev/null 2>&1; then
-  echo "Error: tar is required to extract the release archive." >&2
+if ! command -v tar >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
+  echo "Error: tar and gzip are required to extract the release archive." >&2
   exit 1
 fi
 if command -v sha256sum >/dev/null 2>&1; then
@@ -154,20 +155,14 @@ else
 fi
 
 sha256_stdin() {
+  local result
   if [[ "$SHA_TOOL" == "sha256sum" ]]; then
-    sha256sum | awk '{print tolower($1)}'
+    result="$(sha256sum)" || return 1
   else
-    shasum -a 256 | awk '{print tolower($1)}'
+    result="$(shasum -a 256)" || return 1
   fi
-}
-
-sha256_file() {
-  local path="$1"
-  if [[ "$SHA_TOOL" == "sha256sum" ]]; then
-    sha256sum "$path" | awk '{print tolower($1)}'
-  else
-    shasum -a 256 "$path" | awk '{print tolower($1)}'
-  fi
+  [[ "$result" =~ ^([0-9a-fA-F]{64})[[:space:]] ]] || return 1
+  printf '%s\n' "${BASH_REMATCH[1],,}"
 }
 
 download_file() {
@@ -318,7 +313,7 @@ else
 fi
 
 ARCHIVE_FILE="${SRC_DIR}/${ARCHIVE}"
-ACTUAL_SHA="$(sha256_file "$ARCHIVE_FILE")"
+ACTUAL_SHA="$(sha256_stdin < "$ARCHIVE_FILE")"
 if [[ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]]; then
   echo "Error: SHA-256 mismatch for ${ARCHIVE}!" >&2
   echo "  Expected: ${EXPECTED_SHA}" >&2
@@ -351,11 +346,11 @@ if [[ ! -f "${STAGE_DIR}/CistMiner" ]]; then
 fi
 chmod 755 "${STAGE_DIR}/CistMiner"
 
-# Verify the packed binary loads cleanly on this host BEFORE promoting into DEST_ABS.
+# Verify that Linux can start the executable before publishing the installation.
 BIN_VERSION="$("${STAGE_DIR}/CistMiner" --version 2>&1)" || {
-  echo "Error: Installed binary failed loader/integrity smoke check (--version):" >&2
+  echo "Error: CistMiner could not start during verification (--version)." >&2
   echo "  ${BIN_VERSION}" >&2
-  echo "  Check that your system runs Linux x86-64 with glibc 2.34 or newer." >&2
+  echo "  Check for Linux x86-64, glibc 2.34+ and permission to execute files here." >&2
   exit 1
 }
 
@@ -377,13 +372,17 @@ if [[ -d "$DEST_ABS" && -n "$(ls -A -- "$DEST_ABS")" ]]; then
     echo "Destination contains existing files. Choose a fresh installation directory." >&2
     exit 1
   fi
-  while IFS= read -r -d '' member; do
+  if ! command -v find >/dev/null 2>&1 || ! command -v cmp >/dev/null 2>&1; then
+    echo "Error: find and cmp are required to verify an existing installation." >&2
+    exit 1
+  fi
+  find "$STAGE_DIR" -type f -print0 | while IFS= read -r -d '' member; do
     rel="${member#"$STAGE_DIR"/}"
     if [[ -L "$DEST_ABS/$rel" || ! -f "$DEST_ABS/$rel" ]] || ! cmp -s "$member" "$DEST_ABS/$rel"; then
       echo "Existing installation differs. Install in a fresh directory and copy miner.toml." >&2
       exit 1
     fi
-  done < <(find "$STAGE_DIR" -type f -print0)
+  done
   [[ -x "$DEST_ABS/CistMiner" ]] || { echo "Existing binary lacks execute permission." >&2; exit 1; }
   if [[ -f "$DEST_ABS/miner.toml" ]]; then PRESERVED_CONFIG=1; fi
 else
