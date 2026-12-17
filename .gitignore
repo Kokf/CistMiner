@@ -1,0 +1,25 @@
+# Only distribution files belong in this repository.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/README.ko.md
+!/README.zh-CN.md
+!/README.ru.md
+!/RELEASE_NOTES.md
+!/SECURITY.md
+!/EULA.md
+!/THIRD_PARTY_NOTICES.txt
+!/miner.example.toml
+!/install.sh
+!/examples/
+!/examples/mine_stock.sh
+!/examples/cistminer.service
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/*.yml
+!/releases/
+!/releases/v*/
+!/releases/v*/SHA256SUMS
+!/releases/v*/SHA256SUMS.sig
+!/releases/v*/publisher.pem

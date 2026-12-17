@@ -1,0 +1,40 @@
+name: Feature Request
+description: Suggest an improvement for CLI UX, monitoring, GPU tuning, Linux services, or documentation.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Area
+      options:
+        - CLI & Configuration
+        - GPU Tuning & Telemetry
+        - Local HTTP API / Web Dashboard / Prometheus Metrics
+        - Linux systemd integration
+        - Connection handling
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What operational workflow or pain point would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Behavior
+      description: Describe the CLI flag, config key, API field, or workflow you would like to see.
+    validations:
+      required: true
+  - type: input
+    id: rig_context
+    attributes:
+      label: Rig / Deployment Context (Optional)
+      description: e.g., 6-GPU mixed RTX 50-series rig on Ubuntu 24.04 with systemd + Prometheus
+      placeholder: "Optional"
+    validations:
+      required: false

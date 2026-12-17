@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security reporting instructions
+    url: https://github.com/Kokf/CistMiner/blob/main/SECURITY.md#reporting
+    about: Review private reporting options before disclosing sensitive details.
+  - name: Quick Start & CLI Options
+    url: https://github.com/Kokf/CistMiner#quick-start
+    about: Check requirements, setup examples, and CLI options before opening an issue.

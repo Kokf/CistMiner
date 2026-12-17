@@ -1,0 +1,30 @@
+[Unit]
+Description=CistMiner Pearl GPU miner
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=cistminer
+# Optional: select GPU device groups present on this host.
+# SupplementaryGroups=video render
+WorkingDirectory=/opt/cistminer
+ExecCondition=/opt/cistminer/CistMiner check-config --config /etc/cistminer/miner.toml
+ExecStart=/opt/cistminer/CistMiner mine --config /etc/cistminer/miner.toml
+KillSignal=SIGINT
+TimeoutStopSec=45
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=78
+UMask=0077
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

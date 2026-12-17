@@ -1,0 +1,43 @@
+# CistMiner 1.0.0 · Linux x86-64
+# Run ./CistMiner init or save a private copy as miner.toml (chmod 600).
+# Check it with ./CistMiner check-config -c miner.toml before mining.
+# To send logins and check jobs without mining, run
+# ./CistMiner doctor -c miner.toml --check-login
+
+# Replace the placeholder with a public PRL payout address.
+# Never enter a private key, recovery phrase or wallet password.
+wallet = "prl1replace_with_your_own_pearl_wallet_address_here"
+worker = "rig01"
+
+# Choose trusted pools with ./CistMiner pools. The first entry is primary.
+# For F2Pool alone, remove wallet, set pools = ["f2pool"] and add
+# your mining account (replace the placeholder before use).
+# f2pool_account = "YOUR_ACCOUNT"
+# Use a worker of 1-15 letters or digits. F2Pool uses plaintext TCP.
+# For mixed account and wallet pools, keep both the account and wallet fields.
+# Set allow_plaintext_failover only if you accept mixed TLS and plaintext TCP.
+# Optional account fields for Kryptex or unMineable are kryptex_account
+# and unmineable_alias. Each account applies only to its own provider.
+pools = ["kryptex-hk", "kryptex-eu"]
+difficulty = 2097152
+failover_retries = 3
+primary_return_secs = 600
+tls_insecure = false
+allow_plaintext_failover = false
+
+# Leave password unset unless your pool requires a separate login credential.
+# Custom credentials apply only to the primary pool over verified TLS.
+# password = "x"
+
+# Use ["all"] for supported GPUs or select indices such as ["0", "2"].
+devices = ["all"]
+
+# Start with stock. The eco, balanced and peak profiles can change power and clocks.
+profile = "stock"
+keep_clock_locks = false
+
+json = false
+report_interval_secs = 5
+
+# Optional read-only dashboard. Any local user can view it when enabled.
+# api_port = 4068
