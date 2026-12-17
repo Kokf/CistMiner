@@ -2,7 +2,9 @@
 
 ## Verified installer
 
-Save and review a trusted copy of [install.sh](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh). Run it as your regular Linux user. The installer needs Bash, OpenSSL 3+, GNU tar, gzip, GNU coreutils and flock. Downloads require curl or wget. Reinstalling into an existing directory also requires find and cmp.
+Save the [v1.0.0 installer](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.0/install.sh) as `install.sh` and [review it on GitHub](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh). Run it as your regular Linux user. The installer needs Bash, OpenSSL 3+, GNU tar, gzip, GNU coreutils and flock. Downloads require curl or wget. Reinstalling into an existing directory also requires find and cmp.
+
+The installer contains the trusted publisher fingerprint. Check its source before running it. It verifies the signed archive before installation. You can also [verify the archive manually](#manual-verification).
 
 ```bash
 type -a Cist
@@ -37,15 +39,15 @@ Check that `command -v Cist` points to `$HOME/.local/bin/Cist`. The installed co
 Specify `--dir` for a standalone copy. This leaves the `Cist` command untouched. Run `./CistMiner` from the installation directory to use the local `miner.toml` in your current directory.
 
 ```bash
-bash install.sh --dir ./CistMiner-1.0.0
-cd CistMiner-1.0.0
-./CistMiner --version
-./CistMiner -setup
+bash install.sh --dir ./CistMiner-1.0.0 &&
+  cd CistMiner-1.0.0 &&
+  ./CistMiner --version &&
+  ./CistMiner -setup
 ```
 
 ## Offline installation
 
-Download all four files from the [v1.0.0 release](https://github.com/Kokf/CistMiner/releases/tag/v1.0.0).
+Copy the reviewed [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.0/install.sh) and all four files from the [v1.0.0 release](https://github.com/Kokf/CistMiner/releases/tag/v1.0.0) into one directory on the offline machine. The installer is a separate download.
 
 - `CistMiner-1.0.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
@@ -82,4 +84,4 @@ After successful verification, open `verified/CistMiner-1.0.0` and run `./CistMi
 
 ## Reporting
 
-Use private vulnerability reporting on GitHub when available. Otherwise, ask for a private contact channel without posting sensitive details. Keep configuration files, wallet addresses, credentials, device identifiers and full logs out of public reports.
+For security issues, use **Report a vulnerability** on [GitHub Security](https://github.com/Kokf/CistMiner/security/advisories) when available. If the button is missing, [request a private contact](https://github.com/Kokf/CistMiner/issues/new?template=bug_report.yml) with only the version and a request to speak privately. Keep technical details of the security issue, configuration files, wallet addresses, credentials, device identifiers and full logs out of public reports.

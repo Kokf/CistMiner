@@ -6,7 +6,7 @@
 
 **Official Distribution:** `https://github.com/Kokf/CistMiner`
 
-> **Summary (Non-Binding):** CistMiner is closed-source commercial mining software distributed free to download for NVIDIA GeForce RTX 50 Series (`SM 12.0`) GPUs on Linux x86-64. You may run official unmodified binaries on hardware you own or are authorized to operate. Do not reverse-engineer, modify, tamper with the 1% developer fee, or redistribute modified copies. You are responsible for your hardware, cooling, overclocking, and wallet configuration. The software is provided "AS IS" without warranty.
+> **Summary (Non-Binding):** CistMiner is closed-source commercial mining software distributed free to download for NVIDIA GeForce RTX 50 Series (`SM 12.0`) GPUs on Linux x86-64. You may run official unmodified binaries on hardware you own or are authorized to operate. Do not reverse-engineer or modify the software or tamper with the 1% developer fee. Section 2 covers restrictions on distributing original and modified binaries. You are responsible for your hardware, cooling, overclocking, and wallet configuration. The software is provided "AS IS" without warranty.
 
 By downloading, installing, copying, or executing **CistMiner** (the **"Software"**), you agree to be bound by the terms of this End User License Agreement (**"Agreement"**). If you do not agree to these terms, do not download, install, or run the Software.
 

@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a crash, pool/Stratum issue, GPU telemetry problem, or unexpected behavior in CistMiner.
+description: Report an installation, verification or mining issue, or request a private security contact.
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -11,8 +11,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: CistMiner Version & Verified Archive SHA-256
-      description: Output of `./CistMiner --version` and the archive SHA-256 you installed.
+      label: CistMiner version
+      description: Use `Cist --version` or `./CistMiner --version`. If installation failed, give the intended release version.
       placeholder: "CistMiner 1.0.0 (sha256: ...)"
     validations:
       required: true
@@ -24,7 +24,7 @@ body:
         - Ubuntu / Debian Linux (x86-64)
         - Other Linux x86-64 distribution
     validations:
-      required: true
+      required: false
   - type: input
     id: hardware
     attributes:
@@ -32,19 +32,19 @@ body:
       description: e.g., 2x RTX 5060 Ti, NVIDIA Driver 575.xx / 595.xx, Ubuntu 24.04
       placeholder: "RTX 5060 Ti, Driver 580.xx, Ubuntu 24.04"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: doctor_output
     attributes:
       label: Optional diagnostic summary
-      description: Summarize relevant findings from `CistMiner doctor` after reviewing them locally. Omit raw reports.
+      description: Summarize relevant findings from `Cist doctor` or `./CistMiner doctor`. Omit raw reports.
     validations:
       required: false
   - type: textarea
     id: description
     attributes:
       label: What Happened & Steps to Reproduce
-      description: Clearly describe what you expected vs. what happened, and steps to reproduce using placeholders.
+      description: Describe the failed step using placeholders. For security issues, request a private contact without technical details.
     validations:
       required: true
   - type: checkboxes
@@ -53,8 +53,8 @@ body:
       label: Pre-Submission Checks
       options:
         - label: I verified the publisher key, signature and archive checksum.
-          required: true
+          required: false
         - label: I confirmed my GPU is an NVIDIA GeForce RTX 50-series (`SM 12.0` Blackwell) GPU.
-          required: true
+          required: false
         - label: I removed all private keys, pool passwords, and sensitive credentials from this report.
           required: true

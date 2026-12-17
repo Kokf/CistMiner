@@ -14,18 +14,21 @@
 
 ## 빠른 시작
 
-glibc 2.34 이상과 CUDA 및 NVML을 지원하는 NVIDIA Linux 드라이버가 필요합니다. [검증된 설치 안내](./SECURITY.md)에 따라 GitHub에서 `install.sh`를 내려받고 내용을 확인하세요.
+Linux x86-64, glibc 2.34 이상, CUDA와 NVML을 지원하는 NVIDIA 드라이버가 필요합니다. 설치기에는 OpenSSL 3 이상이 필요합니다. 드라이버 595.112.07에서 테스트했습니다. **HiveOS는 지원하지 않습니다.**
+
+[설치 및 검증 안내](./SECURITY.md)와 [사용권 계약](./EULA.md)을 읽고 [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.0/install.sh)를 파일로 저장하세요. 내용을 확인한 뒤 저장한 폴더에서 실행하세요.
 
 ```bash
-bash install.sh
-Cist
+bash install.sh && "$HOME/.local/bin/Cist"
 ```
 
-기본 설치 경로는 `~/.local/bin/Cist`입니다. 어느 폴더에서든 `Cist`를 입력하면 터미널 패널에서 상태, 설정, GPU, 로그를 확인할 수 있습니다. 패널을 열어도 채굴은 시작되지 않습니다.
+기본 설치 경로는 `~/.local/bin/Cist`입니다. `Cist`를 실행하면 터미널 패널에서 상태, 설정, GPU, 로그를 확인할 수 있습니다. 채굴은 자동으로 시작되지 않습니다.
 
-1. `Cist setup`에서 풀과 GPU를 선택하세요(`0`, `0,2`, `0-2` 또는 `all`). 지갑으로 지급받는 풀에는 `prl1…`로 시작하는 공개 수취 주소를 입력하세요. 시드 문구나 개인 키는 입력하지 마세요.
-2. **s**를 누르면 저장 후 종료하고 **q**를 누르면 변경을 취소합니다. `Cist setup`, `Cist -setup`, `Cist --setup`으로 언제든 다시 설정할 수 있습니다.
-3. `Cist mine`으로 채굴을 시작하세요. 풀이 첫 셰어를 승인하면 `first share accepted`가 표시됩니다. 종료하려면 **Ctrl+C**를 누르세요.
+1. 패널에서 **1**을 누르고 GPU(`0`, `0,2`, `0-2` 또는 `all`)와 풀을 선택한 뒤 지급 정보를 입력하세요. 지갑으로 지급받는 풀에는 `prl1…`로 시작하는 공개 수취 주소를 사용하세요. 시드 문구나 개인 키는 입력하지 마세요.
+2. **s**로 설정을 저장한 뒤 **q**로 패널을 닫으세요. 저장 전에 **q**를 누르면 변경을 취소합니다.
+3. 셸에서 `Cist mine`으로 채굴을 시작하세요. 풀이 첫 셰어를 승인하면 `first share accepted`가 표시됩니다. 종료하려면 **Ctrl+C**를 누르세요.
+
+셸에서 `Cist`를 찾지 못하면 `export PATH="$HOME/.local/bin:$PATH"`를 실행하세요. `Cist setup`, `Cist -setup`, `Cist --setup`으로 언제든 설정을 다시 열 수 있습니다.
 
 ## 채굴 상태와 로그
 
@@ -40,11 +43,11 @@ Cist
 
 **설정 파일** · 설치 후에는 어디서 실행하든 `~/.config/cistminer/miner.toml`을 사용합니다. 상태와 로그는 `~/.local/state/cistminer/`에 저장됩니다. 직접 압축을 푼 경우 `./CistMiner`는 설정 마법사를 열고 `./CistMiner mine`은 현재 폴더의 `miner.toml`로 채굴합니다.
 
-[풀별 로그인과 백업 풀](./EXAMPLES.md#pools) · [설정 파일 예시](./miner.example.toml) · [모니터링과 문제 해결](./EXAMPLES.md#troubleshooting) · [명령행 옵션](./EXAMPLES.md#options)
+[풀별 로그인과 백업 풀](./EXAMPLES.md#pools) · [설정 파일 예시](./miner.example.toml) · [Docker](./EXAMPLES.md#docker) · [모니터링과 문제 해결](./EXAMPLES.md#troubleshooting) · [명령행 옵션](./EXAMPLES.md#options)
 
 ## 성능 비교
 
-모든 벤치마크는 개발자 개인 PC의 RTX 5060 Ti 한 장에서 진행했습니다.
+개발 빌드의 오프라인 성능 비교에는 개발자 개인 PC 한 대와 RTX 5060 Ti 한 장을 사용했습니다.
 
 | 오프라인 벤치마크 | 코어 클럭 | TH/s 환산값 | 평균 보드 전력 |
 | --- | ---: | ---: | ---: |

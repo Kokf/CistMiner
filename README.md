@@ -14,18 +14,19 @@
 
 ## Quick start
 
-Requires glibc 2.34+ and an NVIDIA Linux driver with CUDA and NVML. Get and review `install.sh` from GitHub using the [verified installation guide](./SECURITY.md).
+Linux x86-64 requires glibc 2.34+ and an NVIDIA driver with CUDA and NVML. Tested on an RTX 5060 Ti with driver 595.112.07. **HiveOS is unsupported.**
+
+Save [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.0/install.sh) as a file. Review the [installation guide](./SECURITY.md) and [license](./EULA.md). Run the installer as your regular user with OpenSSL 3+.
 
 ```bash
-bash install.sh
-Cist
+bash install.sh && "$HOME/.local/bin/Cist"
 ```
 
-The installer creates `~/.local/bin/Cist` by default. Run `Cist` from any directory to open the terminal panel for status, settings, GPUs and logs. Opening the panel never starts mining.
+The panel opens without starting mining. Type `Cist` to reopen it. If your shell cannot find the command, run `export PATH="$HOME/.local/bin:$PATH"`.
 
-1. Run `Cist setup` to choose a pool and GPUs (`0`, `0,2`, `0-2` or `all`). For wallet pools, enter your public `prl1…` address. Never enter a seed phrase or private key.
-2. Press **s** to save and exit or **q** to cancel. Reopen settings with `Cist setup`, `Cist -setup` or `Cist --setup`.
-3. Run `Cist mine` to start. Look for `first share accepted`. Press **Ctrl+C** to stop.
+1. Press **1** in the panel to choose GPUs (`0`, `0,2`, `0-2` or `all`), pool and payout details. For wallet pools, enter your public `prl1…` address. Never enter a seed phrase or private key.
+2. Press **s** to save, then **q** to leave the panel. From the shell, reopen settings with `Cist setup`, `Cist -setup` or `Cist --setup`.
+3. Run `Cist mine` in your shell. Look for `first share accepted`. Press **Ctrl+C** to stop.
 
 ## Monitor your rig
 
@@ -40,11 +41,11 @@ Open a second terminal. These commands read local records and require no HTTP se
 
 **Configuration** · The installed command uses `~/.config/cistminer/miner.toml` from any directory. Local status and logs live in `~/.local/state/cistminer/`. If you extract the archive manually, `./CistMiner` opens the setup wizard and `./CistMiner mine` uses `miner.toml` in the current directory.
 
-[Pool logins and failover](./EXAMPLES.md#pools) · [Configuration](./miner.example.toml) · [Monitoring and troubleshooting](./EXAMPLES.md#troubleshooting) · [CLI reference](./EXAMPLES.md#options)
+[Pool logins and failover](./EXAMPLES.md#pools) · [Configuration](./miner.example.toml) · [Docker](./EXAMPLES.md#docker) · [Troubleshooting](./EXAMPLES.md#troubleshooting) · [CLI reference](./EXAMPLES.md#options)
 
 ## Performance
 
-All benchmarks were run on my own PC with one RTX 5060 Ti.
+I ran these offline benchmarks on my own PC with one RTX 5060 Ti and development builds.
 
 | Offline benchmark | Core | TH/s equivalent | Avg. board power |
 | --- | ---: | ---: | ---: |

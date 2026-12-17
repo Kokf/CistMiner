@@ -1,21 +1,20 @@
 # Mining Pearl (PRL) with CistMiner
 
-[Download and verify](./SECURITY.md) · [Saved configuration](#configuration) · [Monitoring](#monitoring) · [HiveOS and Docker](#hiveos-and-docker) · [Pools](#pools) · [Options](#options) · [Troubleshooting](#troubleshooting)
+[Download and verify](./SECURITY.md) · [Saved configuration](#configuration) · [Monitoring](#monitoring) · [Docker](#docker) · [Pools](#pools) · [Options](#options) · [Troubleshooting](#troubleshooting)
 
 CistMiner supports **Pearl (PRL) only** and selects `pearlhash` automatically. Follow the [verified installation guide](./SECURITY.md) to get `install.sh` from GitHub.
 
 ```bash
-bash install.sh
-Cist
+bash install.sh && "$HOME/.local/bin/Cist"
 ```
 
-The installer creates `~/.local/bin/Cist` by default. Type `Cist` from any directory to open the terminal panel for status, settings, GPUs and logs. If your shell cannot find the command, add `~/.local/bin` to your `PATH`.
+The installer creates `~/.local/bin/Cist`. If your shell cannot find `Cist`, run `export PATH="$HOME/.local/bin:$PATH"`.
 
 ## Configuration
 
-1. Run `Cist setup` to choose your pool, payout and GPUs. You can also use `Cist -setup` or `Cist --setup`. Check GPU indices with `Cist devices`. Enter `0` for one GPU, `0,2` for two, `0-2` for GPUs 0 through 2 or `all` for every supported GPU.
-2. Press **s** to save and exit or **q** to discard your edits. The wizard saves `~/.config/cistminer/miner.toml`. Opening the panel or saving settings never starts mining.
-3. Run `Cist mine` to start with your saved settings. Press **Ctrl+C** to stop.
+1. Press **1** in the panel to select GPUs, pool and payout. Enter `0` for one GPU, `0,2` for two, `0-2` for GPUs 0 through 2 or `all` for every supported GPU.
+2. Press **s** to save `~/.config/cistminer/miner.toml`, then **q** to leave the panel. Opening the panel or saving settings never starts mining.
+3. From your shell, run `Cist mine` to start. Press **Ctrl+C** to stop. Use `Cist devices` to check indices and `Cist setup`, `Cist -setup` or `Cist --setup` to edit settings.
 
 **Manual extraction** · From the extracted directory, `./CistMiner` opens the setup wizard. Run `./CistMiner mine` to use `miner.toml` in the current directory.
 
@@ -40,27 +39,28 @@ Open a second terminal on the rig. These commands read local records from `~/.lo
 
 For an optional browser dashboard, start mining with `Cist mine --api-port 4068` and open [127.0.0.1:4068](http://127.0.0.1:4068/). Any local user can view the read-only dashboard and `/stats`, `/health` and `/metrics` while enabled. For unattended rigs, review the paths and service account in the [systemd example](./examples/cistminer.service).
 
-## HiveOS and Docker
+## Docker
 
-**HiveOS** · Use the [verified installer](./SECURITY.md) from a shell on a rig with glibc 2.34+ and OpenSSL 3+. Run `Cist doctor` and check that your GPU appears as `SM 12.0 OK` before running `Cist setup`. This release provides a CLI only. It does not register a Flight Sheet.
+We confirmed two accepted Pearl shares on one RTX 5060 Ti using Docker 29.1.3, Ubuntu 22.04, NVIDIA driver 595.112.07 and [NVIDIA Container Toolkit with CDI](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html). HiveOS is unsupported.
 
-**Docker** · Install [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html) on the host. After installing `Cist` on the host, check GPU access offline with the following command.
+Install `Cist` on the host. Run `nvidia-ctk cdi list` to find your device, then replace `nvidia.com/gpu=0` below if needed. This checks access without starting mining.
 
 ```bash
-docker run --rm --read-only --network none --gpus all \
-  --user "$(id -u):$(id -g)" \
-  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+docker run --rm --read-only --network none --device nvidia.com/gpu=0 \
+  --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
   --mount "type=bind,src=$(readlink -f "$HOME/.local/bin/Cist"),dst=/usr/local/bin/Cist,readonly" \
   ubuntu:22.04 /usr/local/bin/Cist doctor
 ```
 
-For mining, allow pool connections, mount your private TOML file read-only and pass its container path to `Cist mine -c`. Mount a writable directory owned by the mining user with mode `0700`. Set `CIST_STATE_DIR` to its absolute path for mining, status and logs. The [systemd example](./examples/cistminer.service) uses `/var/lib/cistminer` for this purpose.
+Check for `SM 12.0 OK`. The container can renumber GPUs. Use the GPU UUID or its container index. If a user namespace maps driver ownership to `nobody`, GPU initialization can fail.
 
-We tested the CLI and configuration on HiveOS 0.6-230 and Docker 29.1.3 with Ubuntu 22.04 in VMs. We ran GPU self-tests on a separate Ubuntu host. If a user namespace maps driver ownership to `nobody`, GPU initialization can fail even when the panel opens. Check the driver installation with `Cist doctor`.
+To mine, allow outbound pool connections, mount the private TOML file read-only and pass its container path to `Cist mine -c`. Mount a writable directory owned by the mining user with mode `0700`. Set `CIST_STATE_DIR` to its absolute path for mining, status and logs. The [systemd example](./examples/cistminer.service) uses `/var/lib/cistminer`.
 
 ## Pools
 
 `Cist pools` lists the bundled presets, regions, login types and connection URLs. Choose a nearby server and confirm the pool's payout settings. Use only your public `prl1…` address for wallet mining. Keep private keys and recovery phrases out of the miner.
+
+**Direct commands** · `-p` selects a pool. Passing `-p` or `-w` without `-c` skips the saved configuration, including GPU selection. Specify `-d` explicitly as shown below.
 
 ### Kryptex · wallet and TLS failover
 

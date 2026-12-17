@@ -14,18 +14,21 @@
 
 ## 快速开始
 
-需要 glibc 2.34 或更高版本，以及支持 CUDA 和 NVML 的 NVIDIA Linux 驱动。请按照[安装与验证指南](./SECURITY.md)从 GitHub 下载并检查 `install.sh`。
+需要 Linux x86-64、glibc 2.34 或更高版本，以及支持 CUDA 和 NVML 的 NVIDIA 驱动。安装脚本需要 OpenSSL 3 或更高版本。测试使用的驱动版本为 595.112.07。**不支持 HiveOS。**
+
+请先阅读[安装与验证指南](./SECURITY.md)和[许可协议](./EULA.md)，将 [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.0/install.sh) 保存为本地文件。检查脚本内容后，在文件所在目录执行以下命令。
 
 ```bash
-bash install.sh
-Cist
+bash install.sh && "$HOME/.local/bin/Cist"
 ```
 
-默认安装路径为 `~/.local/bin/Cist`。在任意目录输入 `Cist` 即可打开终端面板，查看运行状态、设置、显卡和日志。打开面板不会自动开始挖矿。
+默认安装路径为 `~/.local/bin/Cist`。运行 `Cist` 即可打开终端面板，查看运行状态、设置、显卡和日志。打开面板不会自动开始挖矿。
 
-1. 运行 `Cist setup`，选择矿池和显卡（`0`、`0,2`、`0-2` 或 `all`）。如果矿池使用钱包地址登录，请输入以 `prl1…` 开头的公开收款地址。切勿输入助记词或私钥。
-2. 按 **s** 保存并退出，按 **q** 取消修改。随时运行 `Cist setup`、`Cist -setup` 或 `Cist --setup` 即可重新设置。
-3. 运行 `Cist mine` 开始挖矿。看到 `first share accepted` 即表示矿池已接受首份有效提交。按 **Ctrl+C** 可停止挖矿。
+1. 在面板中按 **1**，选择显卡（`0`、`0,2`、`0-2` 或 `all`）和矿池，再填写收款信息。如果矿池使用钱包地址登录，请输入以 `prl1…` 开头的公开收款地址。切勿输入助记词或私钥。
+2. 按 **s** 保存设置，再按 **q** 退出面板。保存前按 **q** 可取消修改。
+3. 回到命令行，运行 `Cist mine` 开始挖矿。看到 `first share accepted` 即表示矿池已接受首份有效提交。按 **Ctrl+C** 可停止挖矿。
+
+如果找不到 `Cist` 命令，请执行 `export PATH="$HOME/.local/bin:$PATH"`。随时运行 `Cist setup`、`Cist -setup` 或 `Cist --setup` 即可重新打开设置。
 
 ## 查看状态和日志
 
@@ -40,11 +43,11 @@ Cist
 
 **配置文件** · 安装后，在任意目录运行都会使用 `~/.config/cistminer/miner.toml`。状态和日志保存在 `~/.local/state/cistminer/`。手动解压后，运行 `./CistMiner` 可打开设置向导，运行 `./CistMiner mine` 则使用当前目录中的 `miner.toml` 开始挖矿。
 
-[矿池登录与故障切换](./EXAMPLES.md#pools) · [配置示例](./miner.example.toml) · [监控与故障排查](./EXAMPLES.md#troubleshooting) · [命令行参考](./EXAMPLES.md#options)
+[矿池登录与故障切换](./EXAMPLES.md#pools) · [配置示例](./miner.example.toml) · [Docker](./EXAMPLES.md#docker) · [监控与故障排查](./EXAMPLES.md#troubleshooting) · [命令行参考](./EXAMPLES.md#options)
 
 ## 性能实测
 
-所有基准测试均在我自己的电脑上完成，使用一张 RTX 5060 Ti。
+本次离线对比测试使用 CistMiner 开发版，在开发者的一台电脑上进行，仅使用一张 RTX 5060 Ti。
 
 | 离线测试 | 核心频率 | 等效算力（TH/s） | 显卡平均功耗 |
 | --- | ---: | ---: | ---: |
