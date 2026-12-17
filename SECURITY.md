@@ -1,13 +1,27 @@
 # Verify CistMiner 1.0.0
 
-Download all four files from the same [GitHub release](https://github.com/Kokf/CistMiner/releases).
+## Verified installer
+
+Save and review a trusted copy of [install.sh](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh). Run it in a fresh directory to download and verify the Linux package. The installer needs Bash, OpenSSL 3+, GNU tar, flock, sha256sum or shasum, and curl or wget for downloads.
+
+```bash
+bash install.sh
+cd CistMiner-1.0.0
+./CistMiner --version
+```
+
+Continue with the [quick start](./README.md#quick-start). Installation does not start mining.
+
+## Offline installation
+
+Download all four files from the [v1.0.0 release](https://github.com/Kokf/CistMiner/releases/tag/v1.0.0).
 
 - `CistMiner-1.0.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 - `SHA256SUMS.sig`
 - `publisher.pem`
 
-Use a trusted copy of [install.sh](https://github.com/Kokf/CistMiner/blob/v1.0.0/install.sh) and follow the [quick start](./README.md#quick-start). The installer needs Bash, OpenSSL 3 or newer, GNU tar, flock and either sha256sum or shasum. Online installation also requires curl or wget.
+Run `bash install.sh --local-dir .` in that directory, or follow the manual verification steps below.
 
 The installer checks the publisher key, the Ed25519 signature on `SHA256SUMS`, the archive checksum and the executable version. Confirm the publisher’s SHA-256 fingerprint for the DER-encoded public key through an independently trusted channel.
 
@@ -32,6 +46,8 @@ Run the entire Bash block in a fresh directory containing the four downloaded fi
   tar --no-same-owner -xzf "$archive" -C verified
 )
 ```
+
+After successful verification, open `verified/CistMiner-1.0.0` and follow the [quick start](./README.md#quick-start).
 
 ## Reporting
 

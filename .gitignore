@@ -6,6 +6,7 @@
 !/README.ko.md
 !/README.zh-CN.md
 !/README.ru.md
+!/EXAMPLES.md
 !/RELEASE_NOTES.md
 !/SECURITY.md
 !/EULA.md
@@ -13,7 +14,7 @@
 !/miner.example.toml
 !/install.sh
 !/examples/
-!/examples/mine_stock.sh
+!/examples/start_pearl.sh
 !/examples/cistminer.service
 !/.github/
 !/.github/ISSUE_TEMPLATE/

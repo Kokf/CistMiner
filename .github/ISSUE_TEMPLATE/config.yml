@@ -3,6 +3,6 @@ contact_links:
   - name: Private security reporting instructions
     url: https://github.com/Kokf/CistMiner/blob/main/SECURITY.md#reporting
     about: Review private reporting options before disclosing sensitive details.
-  - name: Quick Start & CLI Options
-    url: https://github.com/Kokf/CistMiner#quick-start
-    about: Check requirements, setup examples, and CLI options before opening an issue.
+  - name: Pearl pool setup and troubleshooting
+    url: https://github.com/Kokf/CistMiner/blob/main/EXAMPLES.md
+    about: Check pool logins, GPU selection, monitoring and connection diagnostics.
