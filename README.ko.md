@@ -16,14 +16,23 @@
 
 glibc 2.34 이상과 CUDA 및 NVML을 지원하는 NVIDIA Linux 드라이버가 필요합니다. [배포 파일을 검증하고 압축을 푼 뒤](./SECURITY.md) `CistMiner-1.0.0` 디렉터리에서 실행하세요.
 
+**1. 채굴 설정하기**
+
 ```bash
-./CistMiner devices
-./CistMiner mine -d 0 -p kryptex-hk -w YOUR_PRL_ADDRESS --worker rig01
+./CistMiner
 ```
 
-`-d 0`의 숫자는 사용할 유휴 GPU 번호로, `YOUR_PRL_ADDRESS`는 `prl1`로 시작하는 공개 수취 주소로 바꾸세요. 시드 문구나 개인 키는 입력하지 마세요. 풀이 첫 셰어를 승인하면 `first share accepted`가 표시됩니다. 종료하려면 **Ctrl+C**를 누르세요.
+풀과 사용할 GPU를 선택하세요(`0`, `0,2`, `0-2` 또는 `all`). 지갑으로 지급받는 풀에는 `prl1…`로 시작하는 공개 수취 주소를 입력하세요. 시드 문구나 개인 키는 입력하지 마세요.
 
-**설정을 저장하려면** `./examples/start_pearl.sh`를 실행하세요. `miner.toml`이 없으면 GPU 0을 사용하는 설정 파일을 만들고 종료합니다. 내용을 확인한 뒤 같은 스크립트를 다시 실행하면 채굴이 시작됩니다.
+**s**를 누르면 `miner.toml`에 저장하고 종료합니다. **q**로 변경을 취소할 수 있습니다. `./CistMiner -setup`으로 언제든 다시 설정하세요. 설정 화면에서는 채굴이 시작되지 않습니다.
+
+**2. 저장한 설정으로 채굴 시작하기**
+
+```bash
+./CistMiner mine
+```
+
+풀이 첫 셰어를 승인하면 `first share accepted`가 표시됩니다. 종료하려면 **Ctrl+C**를 누르세요.
 
 ## 자주 쓰는 옵션
 
@@ -32,7 +41,7 @@ glibc 2.34 이상과 CUDA 및 NVML을 지원하는 NVIDIA Linux 드라이버가 
 | `-p kryptex-hk -p kryptex-sg` | 주 풀과 백업 풀을 순서대로 지정합니다. 두 풀 모두 TLS를 사용합니다. 전체 목록은 `./CistMiner pools`로 확인하세요. |
 | `-w YOUR_PRL_ADDRESS` | 지갑으로 지급받을 Pearl 공개 주소입니다. |
 | `--worker rig01` | 풀에 표시할 채굴기 이름입니다. |
-| `-d 0,2` | GPU 0과 2를 사용합니다. 생략하면 지원 GPU를 모두 사용합니다. |
+| `-d 0,2` | GPU 0과 2를 사용합니다. 지원 GPU를 모두 사용하려면 `all`을 지정하세요. |
 | `-c miner.toml` | 저장한 설정 파일을 불러옵니다. |
 | `--api-port 4068` | 같은 PC의 모든 사용자가 볼 수 있는 [로컬 대시보드](http://127.0.0.1:4068/)를 엽니다. |
 

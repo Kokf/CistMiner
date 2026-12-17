@@ -16,14 +16,23 @@
 
 Requires glibc 2.34+ and an NVIDIA Linux driver with CUDA and NVML. [Verify and extract the release](./SECURITY.md), then open the extracted `CistMiner-1.0.0` directory.
 
+**1. Set up your rig**
+
 ```bash
-./CistMiner devices
-./CistMiner mine -d 0 -p kryptex-hk -w YOUR_PRL_ADDRESS --worker rig01
+./CistMiner
 ```
 
-Choose an idle GPU index for `-d`. Replace `YOUR_PRL_ADDRESS` with your public `prl1…` payout address. Never enter a seed phrase or private key. Look for `first share accepted` and press **Ctrl+C** to stop.
+Choose a pool and GPUs (`0`, `0,2`, `0-2` or `all`). For wallet pools, enter your public `prl1…` payout address. Never enter a seed phrase or private key.
 
-**Prefer a saved configuration?** Run `./examples/start_pearl.sh`. If `miner.toml` is missing, the wizard creates it for GPU 0 and exits. Review the file, then run the script again to mine.
+Press **s** to save `miner.toml` and exit, or **q** to discard changes. Run `./CistMiner -setup` to edit settings anytime. Setup never starts mining.
+
+**2. Start mining with your saved settings**
+
+```bash
+./CistMiner mine
+```
+
+Look for `first share accepted`. Press **Ctrl+C** to stop.
 
 ## Common options
 
@@ -32,7 +41,7 @@ Choose an idle GPU index for `-d`. Replace `YOUR_PRL_ADDRESS` with your public `
 | `-p kryptex-hk -p kryptex-sg` | Primary and backup pools over TLS. Run `./CistMiner pools` for the list. |
 | `-w YOUR_PRL_ADDRESS` | Public Pearl payout address for wallet pools. |
 | `--worker rig01` | Rig name shown on the pool. |
-| `-d 0,2` | Use GPUs 0 and 2. Omit to use all supported GPUs. |
+| `-d 0,2` | Use GPUs 0 and 2. Use `all` for every supported GPU. |
 | `-c miner.toml` | Load a private configuration file. |
 | `--api-port 4068` | Enable the [local dashboard](http://127.0.0.1:4068/) for all users on this PC. |
 

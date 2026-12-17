@@ -16,14 +16,23 @@
 
 需要 glibc 2.34 或更高版本，以及支持 CUDA 和 NVML 的 NVIDIA Linux 驱动。[验证并解压发行包](./SECURITY.md)，然后进入解压后的 `CistMiner-1.0.0` 目录。
 
+**1. 配置矿机**
+
 ```bash
-./CistMiner devices
-./CistMiner mine -d 0 -p kryptex-hk -w YOUR_PRL_ADDRESS --worker rig01
+./CistMiner
 ```
 
-用 `-d` 指定一张空闲显卡的编号。将 `YOUR_PRL_ADDRESS` 替换为你的公开收款地址（以 `prl1…` 开头）。切勿输入助记词或私钥。看到 `first share accepted` 即表示矿池已接受首份有效提交。按 **Ctrl+C** 可停止挖矿。
+选择矿池和显卡（`0`、`0,2`、`0-2` 或 `all`）。如果矿池使用钱包地址登录，请输入以 `prl1…` 开头的公开收款地址。切勿输入助记词或私钥。
 
-**想保存配置供下次使用？** 运行 `./examples/start_pearl.sh`。如果没有 `miner.toml`，向导会为 GPU 0 创建该文件并退出。检查配置后，再次运行脚本即可开始挖矿。
+按 **s** 保存到 `miner.toml` 并退出，按 **q** 放弃修改。随时运行 `./CistMiner -setup` 即可重新设置。设置界面不会启动挖矿。
+
+**2. 使用已保存的配置开始挖矿**
+
+```bash
+./CistMiner mine
+```
+
+看到 `first share accepted` 即表示矿池已接受首份有效提交。按 **Ctrl+C** 可停止挖矿。
 
 ## 常用选项
 
@@ -32,7 +41,7 @@
 | `-p kryptex-hk -p kryptex-sg` | 设置使用 TLS 连接的主矿池和备用矿池。运行 `./CistMiner pools` 查看列表。 |
 | `-w YOUR_PRL_ADDRESS` | 为使用钱包地址登录的矿池指定公开的 Pearl 收款地址。 |
 | `--worker rig01` | 设置矿池显示的矿机名称。 |
-| `-d 0,2` | 使用 GPU 0 和 2。省略此项则使用所有受支持的显卡。 |
+| `-d 0,2` | 使用 GPU 0 和 2。指定 `all` 可使用所有受支持的显卡。 |
 | `-c miner.toml` | 加载个人配置文件，请勿公开此文件。 |
 | `--api-port 4068` | 启用[本地监控面板](http://127.0.0.1:4068/)，本机所有用户均可查看。 |
 

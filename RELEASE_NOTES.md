@@ -3,8 +3,9 @@
 **Pearl (PRL) only** · Linux x86-64 · NVIDIA RTX 50 Series (SM 12.0) · 1% developer fee
 
 - Start with your existing GPU settings. No overclocking required.
-- Choose individual GPUs, add backup pools and monitor the rig from a local dashboard.
-- Run `./examples/start_pearl.sh` in the installed directory. With no `miner.toml` it creates and checks a GPU 0 configuration. Review it, then run the script again to mine.
+- Run `./CistMiner` to choose a pool and GPUs (`0`, `0,2`, `0-2` or `all`). The wizard saves `miner.toml` and exits without mining, even if the file already exists.
+- Run `./CistMiner mine` to start with your saved settings. Reopen setup anytime with `./CistMiner -setup`.
+- Add backup pools and monitor the rig from a local dashboard.
 
 ## Download
 

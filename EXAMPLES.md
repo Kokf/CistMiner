@@ -2,7 +2,7 @@
 
 [Download and verify](./SECURITY.md) · [Pools](#pools) · [Saved configuration](#configuration) · [Options](#options) · [Troubleshooting](#troubleshooting)
 
-Run commands from the installed `CistMiner-1.0.0` directory. CistMiner supports **Pearl (PRL) only** and selects `pearlhash` automatically. Start with `./CistMiner devices` to find a free GPU. Use **Ctrl+C** to stop mining.
+Run commands from the installed `CistMiner-1.0.0` directory. CistMiner supports **Pearl (PRL) only** and selects `pearlhash` automatically. Run `./CistMiner` to [set up your rig](#configuration), then `./CistMiner mine` to start. Press **Ctrl+C** to stop.
 
 ## Pools
 
@@ -34,9 +34,11 @@ Set your payout address at F2Pool. Use a mining account starting with a lowercas
 
 ## Configuration
 
-For a guided setup, run `./examples/start_pearl.sh`. With no `miner.toml` present, it creates and checks the file for GPU 0, then exits. **If the file already exists, the script checks it and starts mining.** Review the pool, payout, devices and profile first.
+Run `./CistMiner` without arguments to open the wizard. Select the GPUs, pool and payout address. Enter `0` for one GPU, `0,2` for two, `0-2` for GPUs 0 through 2 or `all` for every supported GPU. Use `./CistMiner devices` to check indices.
 
-To choose your own GPU during setup, use `./CistMiner init`. You can also save a private copy of [miner.example.toml](./miner.example.toml) as `miner.toml`, replace the placeholder and set `chmod 600 miner.toml`. The sample selects all supported GPUs. Keep credentials in the private file since command lines can appear in shell history and process lists.
+Press **s** to save `miner.toml` and exit or **q** to discard your edits. It never starts mining, even if a configuration already exists. Use `./CistMiner -setup` to edit your settings anytime. Run `./CistMiner mine` to start with the saved configuration.
+
+You can also save a private copy of [miner.example.toml](./miner.example.toml) as `miner.toml`, replace the placeholder and set `chmod 600 miner.toml`. The sample selects all supported GPUs. Keep credentials in the private file since command lines can appear in shell history and process lists.
 
 ```bash
 ./CistMiner check-config -c miner.toml
@@ -53,7 +55,7 @@ Open [127.0.0.1:4068](http://127.0.0.1:4068/) on the mining PC. The read-only da
 | `-w`, `--wallet` | Public PRL payout address. |
 | `--account` | F2Pool mining account. |
 | `--worker` | Rig name for the pool dashboard. |
-| `-d`, `--device` | Index, comma-separated indices, GPU UUID or `all`. Defaults to all supported GPUs. |
+| `-d`, `--device` | GPU index, list (`0,2`), GPU UUID or `all`. |
 | `-c`, `--config` | TOML configuration path. |
 | `--profile stock` | Keep current GPU settings unless you specify overrides. Other profiles can change power and clocks. |
 | `--api-port` | Enable loopback monitoring on the chosen port. |

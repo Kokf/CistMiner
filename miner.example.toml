@@ -1,5 +1,7 @@
 # CistMiner 1.0.0 · Pearl (PRL) only · Linux x86-64
-# Run ./CistMiner init or save a private copy as miner.toml (chmod 600).
+# Run ./CistMiner to set up or ./CistMiner -setup to edit settings.
+# The wizard saves miner.toml and exits without mining. Start with ./CistMiner mine.
+# For manual setup, save a private copy as miner.toml (chmod 600).
 # Check it with ./CistMiner check-config -c miner.toml before mining.
 # To send logins and check jobs without mining, run
 # ./CistMiner doctor -c miner.toml --check-login
@@ -29,7 +31,7 @@ allow_plaintext_failover = false
 # Custom credentials apply only to the primary pool over verified TLS.
 # password = "x"
 
-# Use ["all"] for supported GPUs or select indices such as ["0", "2"].
+# Wizard examples: "0", "0,2", "0-2" or "all". In TOML, use ["all"] or ["0", "2"].
 devices = ["all"]
 
 # Start with stock. Other profiles can change power and clocks.

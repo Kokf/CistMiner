@@ -315,7 +315,6 @@ if [[ ! -f "${STAGE_DIR}/CistMiner" ]]; then
   exit 1
 fi
 chmod 755 "${STAGE_DIR}/CistMiner"
-chmod 755 "${STAGE_DIR}/examples/start_pearl.sh"
 
 # Verify the packed binary loads cleanly on this host BEFORE promoting into DEST_ABS.
 BIN_VERSION="$("${STAGE_DIR}/CistMiner" --version 2>&1)" || {
@@ -364,16 +363,11 @@ if (( PRESERVED_CONFIG == 1 )); then
 fi
 echo ""
 
-printf 'Next steps for Pearl (PRL) mining\n'
+printf 'Pearl (PRL) setup\n'
 printf '  cd -- %q\n' "$DEST_ABS"
-if (( PRESERVED_CONFIG == 0 )); then
-  printf '  ./examples/start_pearl.sh\n\n'
-  printf 'The first run creates and checks miner.toml for GPU 0, then exits.\n'
-else
-  printf 'Your existing miner.toml is ready for review.\n'
-fi
 cat <<'EOF'
-Review the pool, payout address, GPU selection and fee policy before mining.
-With miner.toml present, ./examples/start_pearl.sh checks it and starts mining.
-Keep miner.toml private. See EXAMPLES.md for pool options and troubleshooting.
+  ./CistMiner -setup
+
+Save your settings, then run ./CistMiner mine when ready.
+Keep miner.toml private. See EXAMPLES.md for pool options.
 EOF

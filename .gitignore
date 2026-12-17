@@ -14,7 +14,6 @@
 !/miner.example.toml
 !/install.sh
 !/examples/
-!/examples/start_pearl.sh
 !/examples/cistminer.service
 !/.github/
 !/.github/ISSUE_TEMPLATE/
