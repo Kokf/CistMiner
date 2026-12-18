@@ -14,6 +14,9 @@ WorkingDirectory=/opt/cistminer
 StateDirectory=cistminer
 StateDirectoryMode=0700
 Environment=CIST_STATE_DIR=/var/lib/cistminer
+RuntimeDirectory=cistminer
+RuntimeDirectoryMode=0700
+Environment=CIST_RUNTIME_DIR=/run/cistminer
 ExecCondition=/opt/cistminer/CistMiner check-config --config /etc/cistminer/miner.toml
 ExecStart=/opt/cistminer/CistMiner mine --config /etc/cistminer/miner.toml
 KillSignal=SIGINT

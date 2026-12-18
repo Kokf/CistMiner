@@ -39,7 +39,7 @@ Open a second terminal. These commands read local records and require no HTTP se
 | `Cist log -n 50` | Last 50 lines |
 | `Cist log -f` | Follow new entries |
 
-**Configuration** · The installed command uses `~/.config/cistminer/miner.toml` from any directory. Local status and logs live in `~/.local/state/cistminer/`. If you extract the archive manually, `./CistMiner` opens the setup wizard and `./CistMiner mine` uses `miner.toml` in the current directory.
+**Configuration** · The installed command uses `~/.config/cistminer/miner.toml` from any directory. By default, live status is stored in memory (tmpfs) when available. Logs are kept in `~/.local/state/cistminer/`. If you extract the archive manually, `./CistMiner` opens the setup wizard and `./CistMiner mine` uses `miner.toml` in the current directory.
 
 [Pool logins and failover](./EXAMPLES.md#pools) · [Configuration](./miner.example.toml) · [Docker](./EXAMPLES.md#docker) · [Troubleshooting](./EXAMPLES.md#troubleshooting) · [CLI reference](./EXAMPLES.md#options)
 

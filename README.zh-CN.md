@@ -41,7 +41,7 @@ bash install.sh && "$HOME/.local/bin/Cist"
 | `Cist log -n 50` | 最后 50 行 |
 | `Cist log -f` | 实时显示新增日志 |
 
-**配置文件** · 安装后，在任意目录运行都会使用 `~/.config/cistminer/miner.toml`。状态和日志保存在 `~/.local/state/cistminer/`。手动解压后，运行 `./CistMiner` 可打开设置向导，运行 `./CistMiner mine` 则使用当前目录中的 `miner.toml` 开始挖矿。
+**配置文件** · 安装后，在任意目录运行都会使用 `~/.config/cistminer/miner.toml`。默认情况下，实时状态优先存储在内存（tmpfs）中，日志保存在 `~/.local/state/cistminer/`。手动解压后，运行 `./CistMiner` 可打开设置向导，运行 `./CistMiner mine` 则使用当前目录中的 `miner.toml` 开始挖矿。
 
 [矿池登录与故障切换](./EXAMPLES.md#pools) · [配置示例](./miner.example.toml) · [Docker](./EXAMPLES.md#docker) · [监控与故障排查](./EXAMPLES.md#troubleshooting) · [命令行参考](./EXAMPLES.md#options)
 

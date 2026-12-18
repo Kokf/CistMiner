@@ -6,7 +6,7 @@
 - Follow the [verified installation guide](./SECURITY.md) and run `bash install.sh`. The default command is `~/.local/bin/Cist`.
 - Type `Cist` to open the panel and press **1** to configure your GPUs and pool. Press **s** to save, then **q** to exit. Run `Cist setup` in your shell to edit settings. Setup never starts mining.
 - Run `Cist mine` to start with `~/.config/cistminer/miner.toml`. Press **Ctrl+C** to stop.
-- In another terminal, run `Cist status` for per-GPU statistics or `Cist log -f` for live mining activity. Both read local records without HTTP.
+- In another terminal, run `Cist status` for per-GPU statistics or `Cist log -f` for recent events and summaries. [Monitoring](./EXAMPLES.md#monitoring) uses memory-backed live status where available and rotates the log automatically.
 
 ## Download
 

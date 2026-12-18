@@ -41,7 +41,7 @@ bash install.sh && "$HOME/.local/bin/Cist"
 | `Cist log -n 50` | 마지막 50줄 |
 | `Cist log -f` | 새 로그 실시간 표시 |
 
-**설정 파일** · 설치 후에는 어디서 실행하든 `~/.config/cistminer/miner.toml`을 사용합니다. 상태와 로그는 `~/.local/state/cistminer/`에 저장됩니다. 직접 압축을 푼 경우 `./CistMiner`는 설정 마법사를 열고 `./CistMiner mine`은 현재 폴더의 `miner.toml`로 채굴합니다.
+**설정 파일** · 설치 후에는 어디서 실행하든 `~/.config/cistminer/miner.toml`을 사용합니다. 기본적으로 실시간 상태는 가능한 경우 메모리(tmpfs)에 저장하고, 로그는 `~/.local/state/cistminer/`에 보관합니다. 직접 압축을 푼 경우 `./CistMiner`는 설정 마법사를 열고 `./CistMiner mine`은 현재 폴더의 `miner.toml`로 채굴합니다.
 
 [풀별 로그인과 백업 풀](./EXAMPLES.md#pools) · [설정 파일 예시](./miner.example.toml) · [Docker](./EXAMPLES.md#docker) · [모니터링과 문제 해결](./EXAMPLES.md#troubleshooting) · [명령행 옵션](./EXAMPLES.md#options)
 

@@ -28,7 +28,7 @@ Cist mine -c miner.toml
 
 ## Monitoring
 
-Open a second terminal on the rig. These commands read local records from `~/.local/state/cistminer/` without an HTTP server.
+Open a second terminal under the same account. Live status refreshes every two seconds on memory-backed storage (tmpfs) and every 30 seconds on disk. These commands work without an HTTP server.
 
 | Command | Result |
 | --- | --- |
@@ -36,6 +36,8 @@ Open a second terminal on the rig. These commands read local records from `~/.lo
 | `Cist log` | Recent mining activity |
 | `Cist log -n 50` | Last 50 lines |
 | `Cist log -f` | Follow new entries |
+
+CistMiner keeps two log files of about 1 MiB each in `~/.local/state/cistminer/`. Share counts are summarized once a minute during activity, with a five-minute update when unchanged. Use `Cist status` for current counters. Console output, shell redirection and service logs have separate retention settings.
 
 For an optional browser dashboard, start mining with `Cist mine --api-port 4068` and open [127.0.0.1:4068](http://127.0.0.1:4068/). Any local user can view the read-only dashboard and `/stats`, `/health` and `/metrics` while enabled. For unattended rigs, review the paths and service account in the [systemd example](./examples/cistminer.service).
 
@@ -54,7 +56,17 @@ docker run --rm --read-only --network none --device nvidia.com/gpu=0 \
 
 Check for `SM 12.0 OK`. The container can renumber GPUs. Use the GPU UUID or its container index. If a user namespace maps driver ownership to `nobody`, GPU initialization can fail.
 
-To mine, allow outbound pool connections, mount the private TOML file read-only and pass its container path to `Cist mine -c`. Mount a writable directory owned by the mining user with mode `0700`. Set `CIST_STATE_DIR` to its absolute path for mining, status and logs. The [systemd example](./examples/cistminer.service) uses `/var/lib/cistminer`.
+To mine, allow outbound pool connections, mount the private TOML file read-only and pass its container path to `Cist mine -c`. Mount a writable directory owned by the mining user with mode `0700`. Set `CIST_STATE_DIR` to its absolute path for mining, status and logs.
+
+To keep live status in RAM while preserving log history, add these options to `docker run` before the image name. Run `Cist status` inside that container or share the same runtime mount with the reader.
+
+```bash
+--tmpfs "/run/cistminer:rw,nosuid,nodev,noexec,mode=0700,uid=$(id -u),gid=$(id -g),size=8m" \
+  -e CIST_RUNTIME_DIR=/run/cistminer \
+  --log-driver local --log-opt max-size=10m --log-opt max-file=3
+```
+
+Set the same absolute paths for the miner and monitoring commands. With only `CIST_STATE_DIR` set, both status and logs use that directory. The [systemd example](./examples/cistminer.service) separates `/run/cistminer` from `/var/lib/cistminer`.
 
 ## Pools
 
