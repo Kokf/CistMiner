@@ -1,4 +1,4 @@
-# CistMiner 1.0.0 · Pearl (PRL) only · Linux x86-64
+# CistMiner 1.0.2 · Pearl (PRL) only · Linux x86-64
 # Open the terminal panel with Cist. Use Cist setup to configure mining.
 # Press s to save ~/.config/cistminer/miner.toml or q to cancel. Start with Cist mine.
 # Monitor in another terminal with Cist status or Cist log -f.
@@ -39,6 +39,14 @@ devices = ["all"]
 # Start with stock. Other profiles can change power and clocks.
 profile = "stock"
 keep_clock_locks = false
+# Optional hardware overrides (also apply to stock; require elevated NVML privileges).
+# Explicit core/memory clock locks cannot be combined with keep_clock_locks = true.
+# Values below 810 MHz (such as 405) depend on driver/VBIOS support: without a core
+# lock they may cap clocks to P8, and with a core lock they may still run at 810 MHz.
+# power_limit_w = 180
+# core_clock_mhz = 2000
+# core_offset_mhz = 200
+# mem_clock_mhz = 810
 
 json = false
 report_interval_secs = 5

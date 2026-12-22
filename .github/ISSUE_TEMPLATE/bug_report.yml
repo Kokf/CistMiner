@@ -13,7 +13,7 @@ body:
     attributes:
       label: CistMiner version
       description: Use `Cist --version` or `./CistMiner --version`. If installation failed, give the intended release version.
-      placeholder: "CistMiner 1.0.0 (sha256: ...)"
+      placeholder: "CistMiner 1.0.2"
     validations:
       required: true
   - type: dropdown
@@ -33,6 +33,12 @@ body:
       placeholder: "RTX 5060 Ti, Driver 580.xx, Ubuntu 24.04"
     validations:
       required: false
+  - type: input
+    id: support_code
+    attributes:
+      label: GPU error code
+      description: If an error included a code, enter just the code.
+      placeholder: "G164"
   - type: textarea
     id: doctor_output
     attributes:

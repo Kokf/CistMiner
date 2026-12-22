@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# CistMiner v1.0.0 — Verified Linux x86-64 Installer
+# CistMiner v1.0.2 — Verified Linux x86-64 Installer
 # Downloads release artifacts anonymously over HTTPS from GitHub Releases (or installs
 # from --local-dir), verifies the pinned Ed25519 publisher key, detached SHA256SUMS.sig,
 # and exact archive SHA-256, then installs into a fresh directory or verifies an identical installation.
 set -euo pipefail
 
-VERSION="${CISTMINER_VERSION:-1.0.0}"
+VERSION="${CISTMINER_VERSION:-1.0.2}"
 REPO="Kokf/CistMiner"
 PINNED_PUBLISHER_SPKI_SHA256="d768ed65ad3303f7e96233cabe150a4ee744286be8e89584dd247a6a699af952"
 DEST=""
@@ -83,7 +83,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# Strip optional leading 'v' (e.g. v1.0.0 -> 1.0.0) and validate strictly.
+# Strip optional leading 'v' (e.g. v1.0.2 -> 1.0.2) and validate strictly.
 VERSION="${VERSION#v}"
 if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([a-z]|[.-][0-9A-Za-z.-]+)?$ ]]; then
   echo "Error: Invalid version format: '${VERSION}'" >&2

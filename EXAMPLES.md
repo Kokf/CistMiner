@@ -1,6 +1,6 @@
 # Mining Pearl (PRL) with CistMiner
 
-[Download and verify](./SECURITY.md) · [Saved configuration](#configuration) · [Monitoring](#monitoring) · [Docker](#docker) · [Pools](#pools) · [Options](#options) · [Troubleshooting](#troubleshooting)
+[Download and verify](./SECURITY.md) · [Configuration](#configuration) · [Offline benchmark](#offline-benchmark) · [Monitoring](#monitoring) · [Docker](#docker) · [Pools](#pools) · [Options](#options) · [Troubleshooting](#troubleshooting)
 
 CistMiner supports **Pearl (PRL) only** and selects `pearlhash` automatically. Follow the [verified installation guide](./SECURITY.md) to get `install.sh` from GitHub.
 
@@ -26,6 +26,24 @@ Cist check-config -c miner.toml
 Cist mine -c miner.toml
 ```
 
+## Offline benchmark
+
+Use an idle GPU. Run `Cist devices` to check the model and index, then replace `0` below with that index. These commands use local data, leave GPU settings unchanged and require no wallet or pool.
+
+```bash
+Cist self-test --device 0 --human
+Cist bench --device 0 --duration 20 --warmup 2 --human
+```
+
+Wait for `Self-test PASSED` before benchmarking. The benchmark completes the current group of work before reporting results, so the measured time can exceed 20 seconds. To compare with the [development build measurements](./README.md#performance), run the benchmark twice and average the two throughput readings. Compare board power, actual clocks and temperature alongside throughput. The pool estimates its rate from submitted shares over time.
+
+For a longer correctness check, replay both fixed jobs. Each job processes 405 nonces. Look for `replay.verified_proofs` in the last JSON line. Expect **306** for job 0 and **293** for job 1.
+
+```bash
+Cist bench --device 0 --replay-job 0 --interval 0
+Cist bench --device 0 --replay-job 1 --interval 0
+```
+
 ## Monitoring
 
 Open a second terminal under the same account. Live status refreshes every two seconds on memory-backed storage (tmpfs) and every 30 seconds on disk. These commands work without an HTTP server.
@@ -41,9 +59,11 @@ CistMiner keeps two log files of about 1 MiB each in `~/.local/state/cistminer/`
 
 For an optional browser dashboard, start mining with `Cist mine --api-port 4068` and open [127.0.0.1:4068](http://127.0.0.1:4068/). Any local user can view the read-only dashboard and `/stats`, `/health` and `/metrics` while enabled. For unattended rigs, review the paths and service account in the [systemd example](./examples/cistminer.service).
 
+**JSON output** · Start with `Cist mine --json`. Read the fee percentage and transport from `startup.developer_fee_policy` and totals from `session_summary.customer_nonces` and `session_summary.dev_fee_nonces`. Fee events and pause or resume notifications remain visible. The fee pool field is normally null. Add `--show-fee-pool` to include the host and port when connected. Keep detailed logs private.
+
 ## Docker
 
-We confirmed two accepted Pearl shares on one RTX 5060 Ti using Docker 29.1.3, Ubuntu 22.04, NVIDIA driver 595.112.07 and [NVIDIA Container Toolkit with CDI](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html). HiveOS is unsupported.
+With an earlier build we confirmed two accepted Pearl shares on one RTX 5060 Ti using Docker 29.1.3, Ubuntu 22.04, NVIDIA driver 595.112.07 and [NVIDIA Container Toolkit with CDI](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html). HiveOS is unsupported.
 
 Install `Cist` on the host. Run `nvidia-ctk cdi list` to find your device, then replace `nvidia.com/gpu=0` below if needed. This checks access without starting mining.
 
@@ -109,8 +129,12 @@ Set your payout address at F2Pool. Use a mining account starting with a lowercas
 | `-d`, `--device` | GPU index, list (`0,2`), GPU UUID or `all`. |
 | `-c`, `--config` | TOML configuration path. |
 | `--profile stock` | Keep current GPU settings unless you specify overrides. Other profiles can change power and clocks. |
+| `--core-clock` | Optional locked GPU core clock in MHz (requires elevated NVML privileges). |
+| `--mem-clock` | Optional locked GPU memory clock in MHz, e.g. `810` (requires elevated NVML privileges). `405` requires driver/VBIOS support: it may cap clocks to P8 without a core lock or run at `810 MHz` when the core is locked. |
+| `--keep-clock-locks` | Leave existing rig-managed core and memory clock locks unchanged (cannot be combined with `--core-clock` or `--mem-clock`). |
 | `--api-port` | Enable loopback monitoring on the chosen port. |
 | `--json` | Write one JSON object per log line. |
+| `--show-fee-pool` | Include the connected developer fee pool host and port in console or JSON output for this run. |
 
 Run `Cist mine --help` for the complete list.
 
@@ -118,7 +142,8 @@ Run `Cist mine --help` for the complete list.
 
 | Symptom | What to check |
 | --- | --- |
-| GPU missing | Run `Cist doctor`. Check driver access and the GPU's SM 12.0 support. |
+| GPU missing | Run `Cist doctor`. Use an NVIDIA driver that supports your GPU (SM 12.0), CUDA 12.8+ and NVML. No CUDA Toolkit is required. |
+| Driver mismatch after an update | Check that the NVIDIA libraries match the running host driver. In Docker, use the host driver libraries and recreate the container after updating the host. |
 | Pool unreachable | Run `Cist doctor -c ~/.config/cistminer/miner.toml --check-pools` to test DNS, TCP and configured TLS without sending a login. |
 | Login rejected | Check the pool's login type and worker name. `Cist doctor -c ~/.config/cistminer/miner.toml --check-login` sends your login to each configured pool and waits for a job without mining. |
 | No shares on the pool yet | Wait for `first share accepted`. The console counts accepted (`A`), rejected (`R`) and unconfirmed (`U`) shares. Pool estimates depend on shares and elapsed time. |

@@ -1,23 +1,34 @@
-# CistMiner 1.0.0
+# CistMiner 1.0.2
 
 **Pearl (PRL) only** · Linux x86-64 · NVIDIA RTX 50 Series (SM 12.0) · 1% developer fee
 
-- Start with your existing GPU settings. No overclocking required.
-- Follow the [verified installation guide](./SECURITY.md) and run `bash install.sh`. The default command is `~/.local/bin/Cist`.
-- Type `Cist` to open the panel and press **1** to configure your GPUs and pool. Press **s** to save, then **q** to exit. Run `Cist setup` in your shell to edit settings. Setup never starts mining.
-- Run `Cist mine` to start with `~/.config/cistminer/miner.toml`. Press **Ctrl+C** to stop.
-- In another terminal, run `Cist status` for per-GPU statistics or `Cist log -f` for recent events and summaries. [Monitoring](./EXAMPLES.md#monitoring) uses memory-backed live status where available and rotates the log automatically.
+## GPU support
 
-## Download
+The default `stock` profile automatically selects how much work to send to each GPU. This release uses the settings tested on desktop RTX 5060, 5060 Ti, 5070, 5070 Ti and 5080 cards. RTX 5090 D has a separate setting. The desktop RTX 5090 keeps its existing configuration. No clock or power adjustments are required.
 
-Use `CistMiner-1.0.0-linux-x86_64.tar.gz`, `SHA256SUMS`, `SHA256SUMS.sig` and `publisher.pem` from the release assets. For manual extraction, `./CistMiner` opens setup and `./CistMiner mine` uses the current directory’s `miner.toml`. GitHub source archives contain documentation and setup files only.
+[See the five-card benchmark](./README.md#performance) for development build results, power limits and test conditions. [Run the offline checks](./EXAMPLES.md#offline-benchmark) on your own card without connecting to a pool.
 
-Requires glibc 2.34+ and an NVIDIA Linux driver with CUDA and NVML. The installer requires OpenSSL 3+. We confirmed pool acceptance using one RTX 5060 Ti in [Docker](./EXAMPLES.md#docker). **HiveOS is unsupported.**
+## Install or update
 
-[Verify and install](./SECURITY.md) · [Quick start](./README.md#quick-start) · [Pool examples](./EXAMPLES.md#pools) · [License](./EULA.md)
+Use a compatible NVIDIA driver and glibc 2.34+. The installer requires OpenSSL 3+. A separate CUDA Toolkit is unnecessary. HiveOS is unsupported.
 
-## RTX 5060 Ti
+1. Save [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.2/install.sh) and follow the [verification guide](./SECURITY.md). The installer downloads and verifies the signed Linux package.
+2. Run `Cist` and press **1** to select GPUs and a pool. Press **s** to save and **q** to exit. Setup leaves mining stopped.
+3. Run `Cist mine` to start. Check `Cist status` in another terminal. Press **Ctrl+C** to stop.
 
-At 2,467 MHz, CistMiner reached **106.527 TH/s equivalent** (+18.66% vs. our in-house baseline, +63 W). At similar throughput it drew **14 W less** than the 2,932 MHz baseline.
+If an older installation already owns the `Cist` command, use a [portable installation](./SECURITY.md#portable-installation) to try this version without replacing the command or its configuration.
 
-I ran these offline benchmarks on my own PC with development builds, one RTX 5060 Ti, a +270 MHz V/F curve offset for undervolting, 810 MHz memory and a 180 W limit. [Full results](./README.md#performance)
+## Release files
+
+For offline installation, download the installer separately and keep these four assets together.
+
+| File | Purpose |
+| --- | --- |
+| `CistMiner-1.0.2-linux-x86_64.tar.gz` | Linux executable, documentation and examples |
+| `SHA256SUMS` | Archive checksum |
+| `SHA256SUMS.sig` | Ed25519 signature of the checksum file |
+| `publisher.pem` | Publisher public key |
+
+GitHub's automatic source archives contain documentation and setup files only. The executable is in the Linux archive.
+
+[Quick start](./README.md#quick-start) · [Pool setup](./EXAMPLES.md#pools) · [License](./EULA.md) · [Security](./SECURITY.md#reporting)

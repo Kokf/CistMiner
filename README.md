@@ -2,64 +2,65 @@
 
 **English** · [한국어](./README.ko.md) · [简体中文](./README.zh-CN.md) · [Русский](./README.ru.md)
 
-**CistMiner mines Pearl (PRL) only.** Start mining on an NVIDIA RTX 50 Series GPU without overclocking. The default `stock` profile keeps your existing GPU settings.
+**CistMiner mines Pearl (PRL) on NVIDIA RTX 50 Series GPUs under Linux.** The default `stock` profile selects settings for each GPU and leaves your clocks and power limits in place. The [developer fee](#developer-fee) is 1%.
 
-[**Download v1.0.0 for Linux**](https://github.com/Kokf/CistMiner/releases/tag/v1.0.0) · [Verify download](./SECURITY.md) · [Pool examples & CLI](./EXAMPLES.md) · [Release notes](./RELEASE_NOTES.md) · [Support](https://github.com/Kokf/CistMiner/issues/new/choose)
-
-| Coin | Algorithm | GPU | Platform | Dev fee |
-| --- | --- | --- | --- | ---: |
-| Pearl (PRL) | `pearlhash` | NVIDIA RTX 50 Series (SM 12.0) | Linux x86-64 | 1% |
-
-**RTX 5060 Ti** · [18.66% more throughput at the same clock, or 14 W less at ~106.5 TH/s](#performance) in an undervolted test against our in-house baseline.
+[**Download v1.0.2**](https://github.com/Kokf/CistMiner/releases/tag/v1.0.2) · [Verify files](./SECURITY.md) · [Benchmarks](#performance) · [Pools and CLI](./EXAMPLES.md) · [Release notes](./RELEASE_NOTES.md) · [Support](https://github.com/Kokf/CistMiner/issues/new/choose)
 
 ## Quick start
 
-Linux x86-64 requires glibc 2.34+ and an NVIDIA driver with CUDA and NVML. Tested on an RTX 5060 Ti with driver 595.112.07. **HiveOS is unsupported.**
+Use Linux x86-64 with glibc 2.34+ and an NVIDIA driver that supports your GPU (SM 12.0). The installer requires OpenSSL 3+. You can run headless without the CUDA Toolkit. **HiveOS is unsupported.**
 
-Save [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.0/install.sh) as a file. Review the [installation guide](./SECURITY.md) and [license](./EULA.md). Run the installer as your regular user with OpenSSL 3+.
+### 1. Install
+
+Read the [verification guide](./SECURITY.md) and [license](./EULA.md). Save [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.2/install.sh), review it and run the following command as your regular user.
 
 ```bash
 bash install.sh && "$HOME/.local/bin/Cist"
 ```
 
-The panel opens without starting mining. Type `Cist` to reopen it. If your shell cannot find the command, run `export PATH="$HOME/.local/bin:$PATH"`.
+The panel opens with mining stopped. Type `Cist` to reopen it. If the command is missing from your shell, run `export PATH="$HOME/.local/bin:$PATH"`.
 
-1. Press **1** in the panel to choose GPUs (`0`, `0,2`, `0-2` or `all`), pool and payout details. For wallet pools, enter your public `prl1…` address. Never enter a seed phrase or private key.
-2. Press **s** to save, then **q** to leave the panel. From the shell, reopen settings with `Cist setup`, `Cist -setup` or `Cist --setup`.
-3. Run `Cist mine` in your shell. Look for `first share accepted`. Press **Ctrl+C** to stop.
+### 2. Choose GPUs and a pool
+
+Press **1** in the panel. Choose GPUs (`0`, `0,2`, `0-2` or `all`) and a pool. For wallet pools, enter your public `prl1…` payout address. Never enter a private key or recovery phrase.
+
+Press **s** to save and **q** to exit. Use `Cist setup` to edit settings later.
+
+### 3. Start mining
+
+Run `Cist mine` in your shell. Look for `first share accepted` to confirm that the pool accepted your work. Press **Ctrl+C** to stop.
 
 ## Monitor your rig
 
-Open a second terminal. These commands read local records and require no HTTP server.
+Run `Cist status` in another terminal to see speed, power, temperature and share counts per GPU. Use `Cist log -n 50` for the last 50 lines or `Cist log -f` to follow new entries.
 
-| Command | Result |
-| --- | --- |
-| `Cist status` | Speed, power, temperature and shares per GPU |
-| `Cist log` | Recent mining activity |
-| `Cist log -n 50` | Last 50 lines |
-| `Cist log -f` | Follow new entries |
+The installed command reads `~/.config/cistminer/miner.toml` and keeps logs in `~/.local/state/cistminer/`. If you extract the archive manually, `./CistMiner` opens setup and `./CistMiner mine` reads `miner.toml` in the current directory.
 
-**Configuration** · The installed command uses `~/.config/cistminer/miner.toml` from any directory. By default, live status is stored in memory (tmpfs) when available. Logs are kept in `~/.local/state/cistminer/`. If you extract the archive manually, `./CistMiner` opens the setup wizard and `./CistMiner mine` uses `miner.toml` in the current directory.
-
-[Pool logins and failover](./EXAMPLES.md#pools) · [Configuration](./miner.example.toml) · [Docker](./EXAMPLES.md#docker) · [Troubleshooting](./EXAMPLES.md#troubleshooting) · [CLI reference](./EXAMPLES.md#options)
+[Example configuration](./miner.example.toml) · [Pool logins and failover](./EXAMPLES.md#pools) · [Docker](./EXAMPLES.md#docker) · [Troubleshooting](./EXAMPLES.md#troubleshooting)
 
 ## Performance
 
-I ran these offline benchmarks on my own PC with one RTX 5060 Ti and development builds.
+On December 21, 2026, we tested a development build offline using the GPU settings selected for v1.0.2. Each row averages two runs of about 20 seconds after a 2-second warmup per run. We left clocks and power limits unchanged.
 
-| Offline benchmark | Core | TH/s equivalent | Avg. board power |
+| GPU | Power limit | Mean board power | Throughput (TMAC/s) |
 | --- | ---: | ---: | ---: |
-| In-house baseline | 2,467 MHz | 89.775 | 101.61 W |
-| **CistMiner** | **2,467 MHz** | **106.527** | **164.61 W** |
-| In-house baseline | 2,932 MHz | 106.387 | 178.61 W |
+| RTX 5060 | 155 W | 154.70 W | 87.38 |
+| RTX 5060 Ti | 180 W | 178.70 W | 103.36 |
+| RTX 5070 | 250 W | 249.46 W | 140.62 |
+| RTX 5070 Ti | 300 W | 300.13 W | 199.45 |
+| RTX 5080 | 360 W | 359.79 W | 234.32 |
 
-- **Same clock** · At 2,467 MHz, CistMiner reached **118.66%** of our baseline rate (+18.66%) and drew 63 W more. An already overclocked card may gain throughput if it can sustain its clock under load.
-- **Similar throughput** · CistMiner came within 0.13% of the 2,932 MHz result at a **465 MHz lower core clock** and **14 W less** board power (−7.84%).
+These are short local measurements. Your v1.0.2 results and the rate estimated by your pool can differ.
 
-All three runs used a **+270 MHz V/F curve offset** for undervolting, 810 MHz memory and a 180 W power limit. Better cooling may reduce power at a fixed clock. These are local Pearl rates (TMAC/s). Pool estimates can vary.
+To [test your rig offline](./EXAMPLES.md#offline-benchmark), run `Cist devices` and replace `0` with an idle, supported GPU index. Check correctness first, then measure throughput.
+
+```bash
+Cist self-test --device 0 --human
+Cist bench --device 0 --duration 20 --warmup 2 --human
+```
 
 ## Developer fee
 
-1% of completed mining work goes to the developer over a separate TLS connection. Mining may pause if the fee service is unreachable. Offline tests are free.
+CistMiner dedicates 1% of completed mining work to the developer over a separate TLS connection. Mining may pause if the fee service is unreachable. Offline tests are free. Use `Cist mine --show-fee-pool` to display the fee pool host and port.
 
 [License](./EULA.md) · [Third-party notices](./THIRD_PARTY_NOTICES.txt) · [Security](./SECURITY.md#reporting)
