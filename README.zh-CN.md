@@ -63,6 +63,8 @@ Cist bench --device 0 --duration 20 --warmup 2 --human
 
 ## 开发者费用
 
-CistMiner 通过独立的 TLS 连接为开发者挖矿，占已完成计算量的 0.1%。若无法连接开发者费用服务，挖矿可能暂停。离线测试免费。如需在控制台查看开发者矿池的主机名和端口，请运行 `Cist mine --show-fee-pool`。
+CistMiner v1.0.3 通过独立的 TLS 连接为开发者挖矿，占已完成计算量的 0.1%。我们计划在后续版本中根据开发进度小幅调整开发者费率。
+
+若无法连接开发者费用服务，挖矿可能暂停。离线测试免费。如需在控制台查看开发者矿池的主机名和端口，请运行 `Cist mine --show-fee-pool`。
 
 [许可协议](./EULA.md) · [第三方声明](./THIRD_PARTY_NOTICES.txt) · [安全问题](./SECURITY.md#reporting)

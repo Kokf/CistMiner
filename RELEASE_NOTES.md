@@ -4,7 +4,7 @@
 
 ## What's new
 
-The developer fee is now 0.1% of total completed mining work. Offline tests remain free.
+The developer fee in v1.0.3 is 0.1% of completed mining work. We plan to make small adjustments to the fee in future releases as development progresses. Offline tests remain free.
 
 On desktop RTX 5060 Ti cards with 36 SMs, the default `stock` profile automatically selects an updated method for processing mining work. You can keep your existing configuration, clocks and power limits. Other GPU models, manual work sizes and the `max` profile retain their previous behavior.
 

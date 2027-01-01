@@ -63,6 +63,8 @@ Cist bench --device 0 --duration 20 --warmup 2 --human
 
 ## Developer fee
 
-CistMiner dedicates 0.1% of completed mining work to the developer over a separate TLS connection. Mining may pause if the fee service is unreachable. Offline tests are free. Use `Cist mine --show-fee-pool` to display the fee pool host and port.
+CistMiner v1.0.3 dedicates 0.1% of completed mining work to the developer over a separate TLS connection. We plan to make small adjustments to the fee in future releases as development progresses.
+
+Mining may pause if the fee service is unreachable. Offline tests are free. Use `Cist mine --show-fee-pool` to display the fee pool host and port.
 
 [License](./EULA.md) · [Third-party notices](./THIRD_PARTY_NOTICES.txt) · [Security](./SECURITY.md#reporting)
