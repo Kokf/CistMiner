@@ -13,7 +13,7 @@ body:
     attributes:
       label: CistMiner version
       description: Use `Cist --version` or `./CistMiner --version`. If installation failed, give the intended release version.
-      placeholder: "CistMiner 1.0.2"
+      placeholder: "CistMiner 1.0.3"
     validations:
       required: true
   - type: dropdown

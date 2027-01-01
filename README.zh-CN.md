@@ -2,9 +2,11 @@
 
 [English](./README.md) · [한국어](./README.ko.md) · **简体中文** · [Русский](./README.ru.md)
 
-**CistMiner 仅支持挖掘 Pearl（PRL）**，适用于 Linux x86-64 和 NVIDIA RTX 50 系列显卡（SM 12.0）。默认的 `stock` 模式保留现有频率和功耗上限。开发者费率为 1%。
+**CistMiner 仅支持挖掘 Pearl（PRL）**，适用于 Linux x86-64 和 NVIDIA RTX 50 系列显卡（SM 12.0）。默认的 `stock` 模式保留现有频率和功耗上限。开发者费率为 0.1%。
 
-[**下载 Linux 版 v1.0.2**](https://github.com/Kokf/CistMiner/releases/tag/v1.0.2) · [验证下载文件](./SECURITY.md) · [矿池与命令行选项](./EXAMPLES.md) · [发行说明](./RELEASE_NOTES.md) · [获取支持](https://github.com/Kokf/CistMiner/issues/new/choose)
+[**下载 Linux 版 v1.0.3**](https://github.com/Kokf/CistMiner/releases/tag/v1.0.3) · [验证下载文件](./SECURITY.md) · [矿池与命令行选项](./EXAMPLES.md) · [发行说明](./RELEASE_NOTES.md) · [获取支持](https://github.com/Kokf/CistMiner/issues/new/choose)
+
+**v1.0.3 更新** · 在配备 36 个 SM 的桌面版 RTX 5060 Ti 上，默认的 `stock` 模式会自动选择新的计算方式。其他显卡、手动指定的工作批次大小和 `max` 模式均沿用原有的计算方式。
 
 ## 快速开始
 
@@ -12,7 +14,7 @@
 
 ### 1. 安装 CistMiner
 
-请先阅读[安装与验证指南](./SECURITY.md)和[许可协议](./EULA.md)，将 [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.2/install.sh) 保存到本地。检查脚本内容后，以普通用户身份在脚本所在目录中运行以下命令。
+请先阅读[安装与验证指南](./SECURITY.md)和[许可协议](./EULA.md)，将 [install.sh](https://raw.githubusercontent.com/Kokf/CistMiner/v1.0.3/install.sh) 保存到本地。检查脚本内容后，以普通用户身份在脚本所在目录中运行以下命令。
 
 ```bash
 bash install.sh && "$HOME/.local/bin/Cist"
@@ -40,7 +42,7 @@ bash install.sh && "$HOME/.local/bin/Cist"
 
 ## 性能实测
 
-2026 年 12 月 21 日，我们使用开发版进行了离线测试，保留各显卡原有的频率和功耗上限设置。每轮预热 2 秒，测量约 20 秒。下表列出两轮测量的平均值。
+**以下数据来自 v1.0.2 开发版。** 2026 年 12 月 21 日，我们保留各显卡原有的频率和功耗上限，进行了两轮离线测试。每轮预热 2 秒，测量约 20 秒。下表列出两轮测量的平均值。
 
 | 显卡 | 功耗上限 | 显卡平均功耗 | 吞吐量（TMAC/s） |
 | --- | ---: | ---: | ---: |
@@ -50,7 +52,7 @@ bash install.sh && "$HOME/.local/bin/Cist"
 | RTX 5070 Ti | 300 W | 300.13 W | 199.45 |
 | RTX 5080 | 360 W | 359.79 W | 234.32 |
 
-这些本地测量值仅供参考。1.0.2 版在您设备上的实际表现和矿池估算的算力可能有所不同。
+这些数据是在更新 RTX 5060 Ti 计算方式之前测得的。您的设备实测值和矿池估算的算力可能与表中数据不同。
 
 要在本机进行[离线测试](./EXAMPLES.md#offline-benchmark)，请先运行 `Cist devices`，找到一张空闲显卡。将下方的 `0` 替换为该显卡的编号，先检查计算结果，再测量吞吐量。
 
@@ -61,6 +63,6 @@ Cist bench --device 0 --duration 20 --warmup 2 --human
 
 ## 开发者费用
 
-CistMiner 通过独立的 TLS 连接为开发者挖矿，占已完成计算量的 1%。若无法连接开发者费用服务，挖矿可能暂停。离线测试免费。如需在控制台查看开发者矿池的主机名和端口，请运行 `Cist mine --show-fee-pool`。
+CistMiner 通过独立的 TLS 连接为开发者挖矿，占已完成计算量的 0.1%。若无法连接开发者费用服务，挖矿可能暂停。离线测试免费。如需在控制台查看开发者矿池的主机名和端口，请运行 `Cist mine --show-fee-pool`。
 
 [许可协议](./EULA.md) · [第三方声明](./THIRD_PARTY_NOTICES.txt) · [安全问题](./SECURITY.md#reporting)

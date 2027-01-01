@@ -37,6 +37,8 @@ Cist bench --device 0 --duration 20 --warmup 2 --human
 
 Wait for `Self-test PASSED` before benchmarking. The benchmark completes the current group of work before reporting results, so the measured time can exceed 20 seconds. To compare with the [development build measurements](./README.md#performance), run the benchmark twice and average the two throughput readings. Compare board power, actual clocks and temperature alongside throughput. The pool estimates its rate from submitted shares over time.
 
+For comparisons across clock speeds, use the **Dense INT8** percentage (`dense_pct` in the JSON summary). The reference in TMAC/s equals the GPU’s SM count × 1,024 × measured mean SM clock in MHz ÷ 1,000,000. Mixed computation can exceed 100% because integer units contribute additional work. With no clock reading the result is `N/A` or JSON `null`.
+
 For a longer correctness check, replay both fixed jobs. Each job processes 405 nonces. Look for `replay.verified_proofs` in the last JSON line. Expect **306** for job 0 and **293** for job 1.
 
 ```bash

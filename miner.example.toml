@@ -1,4 +1,4 @@
-# CistMiner 1.0.2 · Pearl (PRL) only · Linux x86-64
+# CistMiner 1.0.3 · Pearl (PRL) only · Linux x86-64
 # Open the terminal panel with Cist. Use Cist setup to configure mining.
 # Press s to save ~/.config/cistminer/miner.toml or q to cancel. Start with Cist mine.
 # Monitor in another terminal with Cist status or Cist log -f.
